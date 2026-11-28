@@ -166,7 +166,7 @@ const TODOS = [
       como: [
         ['Dades', 'El model oceànic de la Mediterrània (MED) de Copernicus Marine, que manté el CMCC: corrents de superfície, temperatura i nivell de la mar hora a hora, en una reixeta d\'uns 4 km, des del dia anterior fins a cinc dies de previsió.'],
         ['Procés', 'Un script en Python retalla la mar Balear i l\'empaqueta en un binari d\'uns 9 MB. En el navegador, milers de partícules es deixen portar pel corrent, interpolat en l\'espai i en el temps, i deixen una estela que s\'esvaïx: la brillantor és la velocitat i el color, la temperatura.'],
-        ['En desenvolupament', 'Ara mateix el mapa mostra un camp de prova, no dades reals. Quan estiga connectat a Copernicus mostrarà la mar d\'ara mateix.'],
+        ['En desenvolupament', 'Les dades ja són reals, però de moment es descarreguen a mà: la previsió cobrix els dies en què es van baixar. El pas següent és que s\'actualitzen soles cada dia.'],
       ],
     },
     en: {
@@ -176,7 +176,7 @@ const TODOS = [
       como: [
         ['Data', 'The Copernicus Marine Mediterranean (MED) ocean model, run by CMCC: surface currents, temperature and sea level hour by hour, on a grid of about 4 km, from the previous day to five days ahead.'],
         ['Process', 'A Python script crops the Balearic Sea and packs it into a binary of about 9 MB. In the browser, thousands of particles drift with the current, interpolated in space and time, leaving a fading trail: brightness is speed and colour is temperature.'],
-        ['In development', 'For now the map shows a test field, not real data. Once connected to Copernicus it will show the sea right now.'],
+        ['In development', 'The data is real, but for now it is downloaded by hand: the forecast covers the days around the download. Next step: updating itself every day.'],
       ],
     },
     imagen: 'miniaturas/golf.jpg',
@@ -184,7 +184,7 @@ const TODOS = [
       ['Datos', 'El modelo oceánico del Mediterráneo (MED) de Copernicus Marine, que mantiene el CMCC: corrientes de superficie, temperatura y nivel del mar hora a hora, en una rejilla de unos 4 km, desde el día anterior hasta cinco días de previsión.'],
       ['Proceso', 'Un script en Python recorta el mar Balear y lo empaqueta en un binario de unos 9 MB. En el navegador, miles de partículas se dejan llevar por la corriente, interpolada en el espacio y en el tiempo, y dejan una estela que se desvanece: el brillo es la velocidad y el color, la temperatura.'],
       ['Ahora mismo', 'Los datos se descargan de nuevo con npm run datos. Es un modelo, no una medición: la costa del modelo es más gruesa que la real y en los puertos el detalle se pierde.'],
-      ['En desarrollo', 'De momento el mapa muestra un campo de prueba, no datos reales. Cuando esté conectado a Copernicus enseñará el mar de ahora mismo.'],
+      ['En desarrollo', 'Los datos ya son reales, pero de momento se descargan a mano: la previsión cubre los días en que se bajaron. El siguiente paso es que se actualicen solos cada día.'],
     ],
   },
 ];
