@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Golf de València</title>
-  <meta name="description" content="Las corrientes y la temperatura del golfo de València ahora mismo, del modelo IBI de Copernicus Marine: la Corriente del Norte, los remolinos y el mar frente a cada puerto." />
+  <title>Mar Balear</title>
+  <meta name="description" content="Las corrientes y la temperatura del mar Balear ahora mismo, del modelo IBI de Copernicus Marine: la Corriente del Norte, la Corriente Balear, los remolinos y el mar frente a cada puerto, de la Costa Brava a Dénia, Eivissa, Mallorca y Menorca." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 6c2-2 4 2 7 0s5 2 7 0M1 11c2-2 4 2 7 0s5 2 7 0' stroke='%23eb903f' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-ZYx4j3Fr.js"></script>
+  <script type="module" crossorigin src="./assets/index-CJvMoFy_.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DXQvxSC0.css">
 </head>
 <body>
@@ -17,8 +17,8 @@
   <canvas id="particulas" aria-hidden="true"></canvas>
 
   <aside id="panel">
-    <h1>Golf de València</h1>
-    <p class="sub">Las corrientes del golfo, ahora mismo. Modelo IBI de Copernicus Marine: cada hora, cada 2,5 km.</p>
+    <h1>Mar Balear</h1>
+    <p class="sub">Las corrientes del mar Balear, ahora mismo. Modelo IBI de Copernicus Marine: cada hora, cada 2,5 km.</p>
     <p class="clave">Cada trazo es agua en movimiento: cuanto más <b>brillante</b>, más rápida. El <b>color</b> es la temperatura del mar.</p>
     <p id="aviso-prueba" class="aviso" hidden>Datos de prueba inventados para comprobar el mapa. Los reales se descargan con <code>npm run datos</code>.</p>
 
@@ -30,18 +30,18 @@
       <div class="t-pie"><span>nivel del mar · ventana de 6 días</span><span id="curva-ahora"></span></div>
     </section>
 
-    <div class="dato"><div class="d-titulo">Corriente más rápida del golfo</div><div class="d-valor" id="d-rapida">–</div><div class="d-nota" id="d-rapida-nota"></div></div>
+    <div class="dato"><div class="d-titulo">Corriente más rápida del mar</div><div class="d-valor" id="d-rapida">–</div><div class="d-nota" id="d-rapida-nota"></div></div>
     <div class="dato"><div class="d-titulo">Temperatura del mar</div><div class="d-valor" id="d-temp">–</div><div class="d-nota" id="d-temp-nota"></div></div>
 
     <details>
       <summary>Por qué el agua baja hacia el sur</summary>
-      <p>Por el borde de la plataforma continental, a unos 40–80 km de la costa, baja la <b>Corriente del Norte</b>: nace en el golfo de Génova, bordea Francia y Cataluña y cruza el golfo de València hacia el suroeste. Al llegar al canal de Eivissa, parte del agua sigue hacia el sur y parte gira hacia el norte por el lado de las Baleares.</p>
+      <p>Por el borde de la plataforma continental, a unos 40–80 km de la costa, baja la <b>Corriente del Norte</b>: nace en el golfo de Génova, bordea Francia y Cataluña y cruza el golfo de València hacia el suroeste. Al llegar al canal de Eivissa, parte del agua sigue hacia el sur y parte gira hacia el noreste por el norte de las islas: es la <b>Corriente Balear</b>, que bordea Eivissa, Mallorca y Menorca y cierra el giro del mar Balear.</p>
       <p>Cerca de la costa, sobre una plataforma ancha y poco profunda, el agua es más lenta y obedece sobre todo al viento: con levante se apila contra la playa y con poniente se aleja mar adentro. En el Mediterráneo casi no hay marea: el nivel del mar sube y baja unos centímetros, sobre todo por la presión del aire y el viento.</p>
     </details>
     <details>
       <summary>Cómo está hecho</summary>
       <p><b>Datos.</b> El modelo oceánico IBI de Copernicus Marine, que mantienen Puertos del Estado y Mercator Océan: corrientes de superficie, temperatura y nivel del mar cada hora, en una rejilla de 1/36° (unos 2,5 km), desde ayer hasta cinco días de previsión. Se actualiza cada día.</p>
-      <p><b>Proceso.</b> Un script en Python recorta el golfo y lo empaqueta en un binario de unos 5 MB. En el navegador, miles de partículas se dejan llevar por la corriente interpolada en el espacio y en el tiempo, y dejan una estela que se desvanece.</p>
+      <p><b>Proceso.</b> Un script en Python recorta el mar Balear y lo empaqueta en un binario de unos 16 MB. En el navegador, miles de partículas se dejan llevar por la corriente interpolada en el espacio y en el tiempo, y dejan una estela que se desvanece.</p>
       <p><b>Ojo.</b> Es un modelo, no una medición: la costa del modelo es más gruesa que la real y en los puertos y desembocaduras el detalle se pierde.</p>
     </details>
     <p class="fuente" id="fuente"></p>
@@ -54,7 +54,7 @@
     <div class="l-nota">Más brillante, más rápida</div>
   </div>
 
-  <nav id="atajos" aria-label="Zonas del golfo"></nav>
+  <nav id="atajos" aria-label="Zonas del mar"></nav>
 
   <footer id="tiempo">
     <button id="play" type="button" aria-label="Reproducir"><svg viewBox="0 0 16 16"><path id="play-icono" d="M4 2.5v11l9-5.5z" /></svg></button>
@@ -69,6 +69,6 @@
     </div>
   </footer>
 
-  <div id="carga"><span class="c-nombre">Golf de València</span><span class="c-sub" id="carga-msg">cargando el mar</span></div>
+  <div id="carga"><span class="c-nombre">Mar Balear</span><span class="c-sub" id="carga-msg">cargando el mar</span></div>
 </body>
 </html>
