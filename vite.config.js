@@ -52,6 +52,8 @@ function mapasEstaticos() {
 // base relativa: dist/ funciona servido desde cualquier carpeta
 export default defineConfig({
   base: './',
+  // versión de la compilación, para que los mapas incrustados no salgan de la caché del navegador (src/main.js)
+  define: { __VERSION__: JSON.stringify(Date.now().toString(36)) },
   plugins: [mapasEstaticos()],
   server: {
     port: 5180,

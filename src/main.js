@@ -8,6 +8,8 @@ const $ = (id) => document.getElementById(id);
 const BASE = import.meta.env.BASE_URL;
 const PARAMS = new URLSearchParams(location.search);
 const rutaMapa = (id) => `${BASE}mapas/${id}/index.html`;
+// cada publicación cambia la versión: así el navegador no reutiliza la página de un mapa que tenga en caché
+const VERSION = typeof __VERSION__ === 'string' ? __VERSION__ : '';
 // En desarrollo se puede apuntar al servidor de MapasDatos (VITE_MAPA_EDIFICIOS=http://localhost:5173/)
 const URL_EDIFICIOS = import.meta.env.VITE_MAPA_EDIFICIOS || rutaMapa('edificios');
 
@@ -67,7 +69,7 @@ async function cargarMapa() {
       return aviso(t('aviso.falta'));
     }
   }
-  marco.src = `${URL_EDIFICIOS}?portada`;
+  marco.src = `${URL_EDIFICIOS}?portada&v=${VERSION}`;
   sinMapa = setTimeout(() => aviso(t('aviso.tarda')), 30000);
 }
 function aviso(html) {
@@ -186,7 +188,7 @@ let visorAbierto = null;
 function abrirVisor(id) {
   const m = MAPAS.find((x) => x.id === id);
   if (!m) return;
-  $('visor-mapa').src = rutaMapa(id);
+  $('visor-mapa').src = `${rutaMapa(id)}?v=${VERSION}`;
   $('visor-mapa').title = campo(m, 'titulo');
   $('visor-titulo').textContent = campo(m, 'titulo');
   visorAbierto = id;
