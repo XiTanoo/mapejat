@@ -10,7 +10,8 @@ import { TODOS } from '../src/mapas.js';
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(raiz, 'dist');
 const run = (cmd, args, cwd = raiz) => {
-  const r = spawnSync(cmd, args, { cwd, stdio: 'inherit', shell: process.platform === 'win32' });
+  // shell solo para npx (en Windows es un .cmd); git va sin shell para no partir los argumentos con espacios
+  const r = spawnSync(cmd, args, { cwd, stdio: 'inherit', shell: cmd === 'npx' && process.platform === 'win32' });
   if (r.status !== 0) process.exit(r.status ?? 1);
 };
 const salida = (cmd, args) => spawnSync(cmd, args, { cwd: raiz, encoding: 'utf8' }).stdout.trim();
