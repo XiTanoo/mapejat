@@ -1,0 +1,29 @@
+{
+ "fecha": "2026-11-23",
+ "fuente": "© colaboradores de OpenStreetMap (ODbL)",
+ "categorias": {
+  "bancos": 292,
+  "bibliotecas": 65,
+  "carnicerias": 79,
+  "centros-civicos": 65,
+  "correos": 30,
+  "emt-lineas": 44,
+  "emt-paradas": 1169,
+  "escena": 73,
+  "farmacias": 355,
+  "ferreterias": 44,
+  "fruterias": 124,
+  "hornos": 257,
+  "librerias": 58,
+  "mercados": 35,
+  "metro-estaciones": 121,
+  "metro-lineas": 10,
+  "museos": 45,
+  "pescaderias": 12,
+  "salud": 129,
+  "tiendas-juegos": 8,
+  "tren-estaciones": 9,
+  "tren-lineas": 13,
+  "valenbisi": 274
+ }
+}

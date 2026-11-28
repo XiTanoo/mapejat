@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mapejat · València</title>
+  <meta name="description" content="La historia de València en un mapa, mapas de datos de la ciudad y todo lo que hay a tu alrededor: transporte, servicios, comercio local y cultura." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='7' width='4' height='8' rx='1' fill='%23fdd3a3'/%3E%3Crect x='6' y='3' width='4' height='12' rx='1' fill='%23eb903f'/%3E%3Crect x='11' y='5' width='4' height='10' rx='1' fill='%239a4d1c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- El mapa de la historia de València (proyecto MapasDatos en modo ?portada) -->
+  <iframe id="mapa" title="Mapa de València" allow="fullscreen"></iframe>
+
+  <!-- Mientras carga: solo el nombre -->
+  <div id="telon" aria-hidden="true"><span class="marca">Mapejat</span><span class="telon-sub">cargando la ciudad</span></div>
+  <button id="saltar" type="button">Saltar</button>
+
+  <!-- Las cuatro verticales: aparecen al terminar la animación -->
+  <header id="barra">
+    <a class="vertical marca" href="#" data-panel="" aria-label="Mapejat, inicio">Mapejat</a>
+    <button class="vertical" type="button" data-panel="mapas" aria-controls="panel-mapas" aria-expanded="false">
+      <span class="v-titulo">Explora los mapas</span><span class="v-sub">datos de la ciudad, en mapas</span>
+    </button>
+    <button class="vertical" type="button" data-panel="explora" aria-controls="panel-explora" aria-expanded="false">
+      <span class="v-titulo">Explora València</span><span class="v-sub">transporte, servicios, comercio</span>
+    </button>
+    <button class="vertical" type="button" data-panel="nosotros" aria-controls="panel-nosotros" aria-expanded="false">
+      <span class="v-titulo">Nosotros</span><span class="v-sub">encargos · tienda · dona</span>
+    </button>
+  </header>
+
+  <!-- Explora los mapas -->
+  <section id="panel-mapas" class="panel" aria-label="Explora los mapas" hidden>
+    <div class="panel-cabeza">
+      <h2>Explora los mapas</h2>
+      <p>Cada mapa cuenta una historia con datos abiertos.</p>
+    </div>
+    <div id="lista-mapas" class="tarjetas"></div>
+    <!-- Detalle de un mapa: vídeo y «Cómo está hecho» -->
+    <article id="detalle-mapa" class="detalle" hidden></article>
+  </section>
+
+  <!-- Explora València -->
+  <section id="panel-explora" class="panel" aria-label="Explora València" hidden>
+    <div class="panel-cabeza">
+      <h2>Explora València</h2>
+      <p>Elige qué quieres ver sobre el mapa.</p>
+    </div>
+    <label class="buscador">
+      <span class="sr">Buscar</span>
+      <input id="buscar" type="search" placeholder="Buscar en lo que está encendido" autocomplete="off" disabled />
+    </label>
+    <ol id="resultados" class="resultados" hidden></ol>
+    <div id="grupos"></div>
+    <p class="fuente">Datos de © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a><span id="fecha-datos"></span>. ¿Falta algo o está mal? Se puede corregir en OpenStreetMap.</p>
+  </section>
+  <aside id="ficha" aria-live="polite" hidden></aside>
+
+  <!-- Nosotros -->
+  <section id="panel-nosotros" class="panel" aria-label="Nosotros" hidden>
+    <nav class="pestanas" role="tablist">
+      <button role="tab" type="button" data-tab="sobre" aria-selected="true">Sobre nosotros</button>
+      <button role="tab" type="button" data-tab="encargos" aria-selected="false">Encargos</button>
+      <button role="tab" type="button" data-tab="tienda" aria-selected="false">Tienda</button>
+      <button role="tab" type="button" data-tab="dona" aria-selected="false">Dona</button>
+      <button role="tab" type="button" data-tab="trabaja" aria-selected="false">Trabaja con nosotros</button>
+    </nav>
+    <div class="pestana" data-tab="sobre" role="tabpanel">
+      <h2>Una ciudad que se puede leer</h2>
+      <p>Hacemos mapas de València con datos abiertos: el Catastro, OpenStreetMap, los archivos históricos y las
+        fuentes públicas que cuentan cómo es la ciudad y cómo ha llegado a serlo.</p>
+      <p>Queremos que cualquiera pueda ver de un vistazo lo que hay a su alrededor y entender la historia que hay
+        detrás de cada calle.</p>
+      <div id="prensa" hidden><h3>Se ha publicado en</h3><ul></ul></div>
+    </div>
+    <div class="pestana" data-tab="encargos" role="tabpanel" hidden>
+      <h2>Encarga un mapa</h2>
+      <p>Hacemos mapas de datos e historia urbana a medida, con la misma técnica que los de esta web.</p>
+      <ul class="lista-encargos">
+        <li><b>El crecimiento de tu municipio o barrio</b><span>Edificio a edificio, del primer núcleo a hoy, en 3D y en vídeo.</span></li>
+        <li><b>Mapas para exposiciones y museos</b><span>Piezas interactivas o vídeos para pantalla, con datos y fuentes históricas.</span></li>
+        <li><b>Visualización de proyectos</b><span>Urbanismo, inmobiliario o infraestructuras sobre el contexto real de la ciudad.</span></li>
+        <li><b>Datos públicos que se entienden</b><span>Para medios, administraciones y asociaciones: de una tabla a un mapa que cuenta algo.</span></li>
+      </ul>
+      <p class="cta-contacto" id="cta-contacto"></p>
+      <p class="nota">Puedes ver cómo está hecho cada mapa en «Explora los mapas».</p>
+    </div>
+    <div class="pestana" data-tab="tienda" role="tabpanel" hidden>
+      <h2>Tienda</h2>
+      <p>Láminas e impresiones de los mapas. Muy pronto.</p>
+      <button class="boton" type="button" disabled>Próximamente</button>
+    </div>
+    <div class="pestana" data-tab="dona" role="tabpanel" hidden>
+      <h2>Dona</h2>
+      <p>Los mapas son gratuitos y sin publicidad. Si te sirven, puedes ayudarnos a mantenerlos y a hacer más.</p>
+      <button class="boton" type="button" disabled>Próximamente</button>
+    </div>
+    <div class="pestana" data-tab="trabaja" role="tabpanel" hidden>
+      <h2>Trabaja con nosotros</h2>
+      <p>Buscamos gente a la que le gusten los datos, los mapas y la ciudad: desarrollo, diseño, cartografía e
+        historia local.</p>
+      <button class="boton" type="button" disabled>Próximamente</button>
+    </div>
+  </section>
+
+  <!-- Visor: un mapa del catálogo a pantalla completa -->
+  <div id="visor" hidden>
+    <!-- barra propia encima del mapa, para no tapar los controles de ningún mapa -->
+    <header class="visor-barra">
+      <button id="visor-volver" type="button" class="pastilla"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver al inicio</button>
+      <span id="visor-titulo" class="visor-titulo"></span>
+    </header>
+    <iframe id="visor-mapa" title="Mapa"></iframe>
+  </div>
+
+  <!-- Compartir la vista actual (cámara + filtros) -->
+  <button id="compartir" class="pastilla-esquina" type="button" title="Copia un enlace a lo que estás viendo">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M7 4.5l1.2-1.2a2.5 2.5 0 0 1 3.5 3.5L10.5 8M9 11.5l-1.2 1.2a2.5 2.5 0 0 1-3.5-3.5L5.5 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Compartir esta vista
+  </button>
+  <div id="tostada" role="status" hidden></div>
+
+  <div id="aviso" role="alert" hidden></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

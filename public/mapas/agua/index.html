@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L'aigua de l'Horta</title>
+  <meta name="description" content="Toda la red hídrica de València y l'Horta (ríos, barrancos, acequias, brazales y escorredores) en 3D: la altura de cada cauce es su caudal en cada momento del año. Datos de OpenStreetMap y del Tribunal de les Aigües." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 12C5 9 6 4 9 2M9 2c0 4 2 6 5 7M6 8c2 1 3 3 3 6' stroke='%236fd6e0' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-BHH4KEI7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CdMdhcJ-.css">
+</head>
+<body>
+  <div id="mapa"></div>
+  <div class="bruma bruma-arriba"></div>
+  <div class="bruma bruma-abajo"></div>
+
+  <aside id="panel" class="ocultable">
+    <h1>L'aigua de l'Horta</h1>
+    <div class="antetitulo">Cada acequia, cada brazal · un año de agua</div>
+    <p class="sub" id="sub">Toda la red de ríos, barrancos, acequias y brazales de València, l'Horta, l'Albufera y la Ribera.</p>
+    <p class="clave">La <b>altura</b> de cada cauce sobre el terreno es su caudal de ese momento. La <b>anchura</b>, la jerarquía del cauce. El <b>color</b>, la temperatura del agua.</p>
+    <p class="estado" id="estado"></p>
+
+    <div class="ley-titulo">Jerarquía</div>
+    <div class="capas" id="capas"></div>
+
+    <div class="ley-titulo">Color</div>
+    <div class="capas" id="colorpor">
+      <button class="chip" data-color="0" aria-pressed="true">Temperatura</button>
+      <button class="chip" data-color="1" aria-pressed="false">Jerarquía</button>
+      <button class="chip" data-color="2" aria-pressed="false">Sistema de riego</button>
+    </div>
+    <div class="rampa" id="rampa">
+      <div class="rampa-barra"></div>
+      <div class="rampa-ejes"><span>8 °C</span><span>13</span><span>18</span><span>23</span><span>28 °C</span></div>
+    </div>
+
+    <div id="sistemas"></div>
+
+    <div class="capas" style="margin-top:14px">
+      <button class="chip" id="btn-red" aria-pressed="true">Sombras</button>
+      <button class="chip" id="btn-intro">Ver la llegada del agua</button>
+      <button class="chip" id="btn-cargar">Cargar GeoJSON</button>
+      <button class="chip" id="btn-descargar">Descargar GeoJSON</button>
+      <input type="file" id="archivo" accept=".geojson,.json,application/geo+json" hidden />
+    </div>
+
+    <p class="fuente">
+      <strong>Datos:</strong> red hídrica de © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL).
+      Fichas de las acequias: <a href="https://tribunaldelasaguas.org/las-acequias/" target="_blank" rel="noopener">Tribunal de les Aigües</a>.
+      Canales de l'Albufera y la Ribera que faltan en OSM: mapa «Los regadíos tradicionales de la Albufera de Valencia» (ESTEPA, Universitat de València · CHJ), vectorizado.
+      El antiguo cauce del Túria ya no lleva agua y no se dibuja. Los tramos urbanos de Mestalla y Rovella, la conducción del Azud del Repartiment, las golas y las uniones marcadas como aproximadas son trazados aproximados.
+      Caudales y temperaturas son un modelo ilustrativo (aire medio de València y agua del Túria), no medidas.
+    </p>
+  </aside>
+
+  <div id="carga" aria-live="off">
+    <div class="ley-titulo">Red con agua</div>
+    <div class="carga-n"><span id="carga-n">0</span> <small>km</small></div>
+    <div class="carga-pista"><i id="carga-barra"></i></div>
+    <div class="carga-sub" id="carga-sub"></div>
+  </div>
+
+  <section id="cronologia" class="ocultable" aria-label="Tiempo">
+    <div class="crono-mandos">
+      <button id="play" class="redondo" aria-label="Reproducir o pausar">
+        <svg viewBox="0 0 16 16" width="14" height="14"><path id="play-icono" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+      </button>
+      <div class="tiempo-caja">
+        <div class="tiempo" id="tiempo">Enero</div>
+        <div class="tiempo-sub" id="tiempo-sub"></div>
+      </div>
+    </div>
+    <div class="linea" id="linea" role="slider" tabindex="0" aria-label="Tiempo">
+      <canvas class="histo" id="histo"></canvas>
+      <div class="hitos" id="hitos"></div>
+      <div class="cabezal" id="cabezal"><span></span></div>
+      <div class="ejes" id="ejes"></div>
+    </div>
+    <div class="crono-opciones">
+      <div class="seg" id="modo">
+        <button data-modo="season" class="on">Estacional</button>
+        <button data-modo="turn">Turnos</button>
+      </div>
+      <div class="seg" id="velocidad">
+        <button data-v="0.5">½×</button>
+        <button data-v="1" class="on">1×</button>
+        <button data-v="3">3×</button>
+      </div>
+      <label class="relieve">Caudal <input type="range" id="relieve" min="0" max="3" step="0.05" value="1" /></label>
+      <label class="relieve">Montañas <input type="range" id="montanas" min="0" max="3" step="0.1" value="1.5" /></label>
+    </div>
+  </section>
+
+  <div id="hito-actual" aria-live="polite"></div>
+  <button id="saltar-intro" type="button">Saltar ›</button>
+  <aside id="ficha" class="ocultable" aria-live="polite"></aside>
+  <div id="tooltip" role="tooltip"></div>
+  <div id="aviso"></div>
+  <div id="soltar">Suelta aquí el GeoJSON</div>
+
+  <!-- datos generados por datos/procesar_red.py (script clásico: define window.RED_HIDRICA) -->
+  <script src="datos/red.js"></script>
+</body>
+</html>

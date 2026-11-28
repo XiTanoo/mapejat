@@ -1,0 +1,6 @@
+node_modules
+dist
+datos/raw
+.env
+# mapa oculto (datos de prueba): no se publica
+public/mapas/golf
