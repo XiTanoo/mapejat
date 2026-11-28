@@ -27,7 +27,7 @@
       <span class="v-titulo">Explora València</span><span class="v-sub">transporte, servicios, comercio</span>
     </button>
     <button class="vertical" type="button" data-panel="nosotros" aria-controls="panel-nosotros" aria-expanded="false">
-      <span class="v-titulo">Nosotros</span><span class="v-sub">encargos · tienda · dona</span>
+      <span class="v-titulo">Sobre mí</span><span class="v-sub">cv · encargos · contacto</span>
     </button>
   </header>
 
@@ -58,30 +58,80 @@
   </section>
   <aside id="ficha" aria-live="polite" hidden></aside>
 
-  <!-- Nosotros -->
-  <section id="panel-nosotros" class="panel" aria-label="Nosotros" hidden>
+  <!-- Sobre mí (el panel conserva el id «nosotros» para no romper enlaces antiguos) -->
+  <section id="panel-nosotros" class="panel" aria-label="Sobre mí" hidden>
     <nav class="pestanas" role="tablist">
-      <button role="tab" type="button" data-tab="sobre" aria-selected="true">Sobre nosotros</button>
+      <button role="tab" type="button" data-tab="sobre" aria-selected="true">Sobre mí</button>
       <button role="tab" type="button" data-tab="encargos" aria-selected="false">Encargos</button>
       <button role="tab" type="button" data-tab="tienda" aria-selected="false">Tienda</button>
       <button role="tab" type="button" data-tab="dona" aria-selected="false">Dona</button>
-      <button role="tab" type="button" data-tab="trabaja" aria-selected="false">Trabaja con nosotros</button>
     </nav>
-    <div class="pestana" data-tab="sobre" role="tabpanel">
-      <h2>Una ciudad que se puede leer</h2>
-      <p>Hacemos mapas de València con datos abiertos: el Catastro, OpenStreetMap, los archivos históricos y las
-        fuentes públicas que cuentan cómo es la ciudad y cómo ha llegado a serlo.</p>
-      <p>Queremos que cualquiera pueda ver de un vistazo lo que hay a su alrededor y entender la historia que hay
-        detrás de cada calle.</p>
+    <div class="pestana cv" data-tab="sobre" role="tabpanel">
+      <header class="cv-cabeza">
+        <h2>Carlos García Pagán</h2>
+        <p class="cv-rol">3D Visualization Engineer</p>
+        <p class="cv-lugar">València</p>
+      </header>
+      <p>Hago experiencias 3D interactivas para la web a partir de datos. Vengo del diseño industrial y del arte de
+        entornos para videojuegos AAA, y desarrollo con WebGL, Three.js, deck.gl, MapLibre y CesiumJS
+        (desarrollador certificado).</p>
+      <p>Me ocupo de todo el proceso: tratar los datos abiertos en Python, modelar y optimizar en 3D, dibujar en la
+        GPU y diseñar la interfaz que hace legible un dato espacial complejo. Mapejat es el ejemplo: cada mapa de esta
+        web está hecho así.</p>
+      <div class="cv-acciones">
+        <a class="boton" href="cv/CV_Carlos_Garcia_Pagan_EN.pdf" target="_blank" rel="noopener">Descargar CV (PDF, inglés)</a>
+        <a class="boton secundario" href="https://www.linkedin.com/in/carlosgpag%C3%A1n/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="boton secundario" href="https://www.artstation.com/carlosgpagan" target="_blank" rel="noopener">ArtStation</a>
+      </div>
+
+      <h3>Experiencia</h3>
+      <ol class="cv-lista">
+        <li><span class="cv-fecha">2022 – hoy</span><div><b>Freelance 3D Visualization Engineer y artista 3D</b><span class="cv-emp">Por cuenta propia · València</span>
+          <p>Diseño y desarrollo de Mapejat, de la tubería de datos a la publicación. Encargos de modelado, texturizado y visualización en tiempo real.</p></div></li>
+        <li><span class="cv-fecha">2025 – 2026</span><div><b>3D Designer, visualización de datos 3D</b><span class="cv-emp">Libelium</span>
+          <p>Gemelos digitales geoespaciales en CesiumJS que unen capas GIS, modelos BIM y sensores IoT en vivo. Arquitecturas de integración on-premise, híbridas y en la nube. Diseño y desarrollo de la interfaz de visualización.</p></div></li>
+        <li><span class="cv-fecha">2024 – 2025</span><div><b>3D Project Designer</b><span class="cv-emp">Vortex Aquatic Structures · Silla</span>
+          <p>Proyectos acuáticos recreativos para el mercado comercial en 2D y 3D, y entornos en Unreal Engine para presentarlos.</p></div></li>
+        <li><span class="cv-fecha">2023</span><div><b>3D Environment Artist (prácticas)</b><span class="cv-emp">Secret 6 · Madrid</span>
+          <p>Assets para una producción real y entornos urbanos e industriales realistas y optimizados, con revisión de los leads 3D.</p></div></li>
+        <li><span class="cv-fecha">2021 – 2022</span><div><b>Diseñador de producto</b><span class="cv-emp">ABH Dock Solutions · El Puig</span>
+          <p>Nuevos productos del concepto al modelo 3D y su configuración en el ERP (Business Central).</p></div></li>
+        <li><span class="cv-fecha">2019 – 2021</span><div><b>Diseñador de producto y gráfico</b><span class="cv-emp">Hasbro Iberia · València</span>
+          <p>Productos con licencia del concepto al render CGI, banners y creatividades.</p></div></li>
+        <li><span class="cv-fecha">2018 – 2019</span><div><b>Diseñador mecánico</b><span class="cv-emp">IT8 · Almussafes</span>
+          <p>Planos de utillaje para la fabricación de automóviles.</p></div></li>
+      </ol>
+
+      <h3>Herramientas</h3>
+      <dl class="cv-herr">
+        <dt>Web 3D</dt><dd>WebGL / WebGL2 · GLSL · Three.js · deck.gl · MapLibre GL · CesiumJS</dd>
+        <dt>Geoespacial y BIM</dt><dd>OSM · Catastro INSPIRE · MDT · georreferenciación · gemelos digitales · Revit</dd>
+        <dt>Desarrollo</dt><dd>TypeScript · JavaScript · Python (geopandas) · Vite · Git</dd>
+        <dt>Motores</dt><dd>Unreal Engine · Unity</dd>
+        <dt>3D y texturas</dt><dd>Blender · 3ds Max · Substance Painter · Substance Designer</dd>
+        <dt>Diseño</dt><dd>UI/UX de visualización de datos · Photoshop · Illustrator · InDesign</dd>
+      </dl>
+
+      <h3>Formación</h3>
+      <ol class="cv-lista">
+        <li><span class="cv-fecha">2022 – 2023</span><div><b>Máster en modelado y texturizado de entornos y props para videojuegos AAA</b><span class="cv-emp">Voxel School · Madrid (en remoto)</span></div></li>
+        <li><span class="cv-fecha">2012 – 2018</span><div><b>Grado en Ingeniería en Diseño Industrial y Desarrollo de Producto</b><span class="cv-emp">Universitat Politècnica de València</span></div></li>
+        <li><span class="cv-fecha">Certificado</span><div><b>Cesium Certified Developer</b><span class="cv-emp">Cesium</span></div></li>
+      </ol>
+
+      <h3>Idiomas</h3>
+      <p class="cv-idiomas">Español y francés nativos · inglés y valenciano, nivel profesional</p>
+
       <div id="prensa" hidden><h3>Se ha publicado en</h3><ul></ul></div>
     </div>
     <div class="pestana" data-tab="encargos" role="tabpanel" hidden>
       <h2>Encarga un mapa</h2>
-      <p>Hacemos mapas de datos e historia urbana a medida, con la misma técnica que los de esta web.</p>
+      <p>Hago mapas de datos e historia urbana a medida, con la misma técnica que los de esta web.</p>
       <ul class="lista-encargos">
         <li><b>El crecimiento de tu municipio o barrio</b><span>Edificio a edificio, del primer núcleo a hoy, en 3D y en vídeo.</span></li>
         <li><b>Mapas para exposiciones y museos</b><span>Piezas interactivas o vídeos para pantalla, con datos y fuentes históricas.</span></li>
         <li><b>Visualización de proyectos</b><span>Urbanismo, inmobiliario o infraestructuras sobre el contexto real de la ciudad.</span></li>
+        <li><b>Gemelos digitales</b><span>GIS, BIM y sensores en un visor 3D web, sobre CesiumJS.</span></li>
         <li><b>Datos públicos que se entienden</b><span>Para medios, administraciones y asociaciones: de una tabla a un mapa que cuenta algo.</span></li>
       </ul>
       <p class="cta-contacto" id="cta-contacto"></p>
@@ -94,13 +144,7 @@
     </div>
     <div class="pestana" data-tab="dona" role="tabpanel" hidden>
       <h2>Dona</h2>
-      <p>Los mapas son gratuitos y sin publicidad. Si te sirven, puedes ayudarnos a mantenerlos y a hacer más.</p>
-      <button class="boton" type="button" disabled>Próximamente</button>
-    </div>
-    <div class="pestana" data-tab="trabaja" role="tabpanel" hidden>
-      <h2>Trabaja con nosotros</h2>
-      <p>Buscamos gente a la que le gusten los datos, los mapas y la ciudad: desarrollo, diseño, cartografía e
-        historia local.</p>
+      <p>Los mapas son gratuitos y sin publicidad. Si te sirven, puedes ayudarme a mantenerlos y a hacer más.</p>
       <button class="boton" type="button" disabled>Próximamente</button>
     </div>
   </section>

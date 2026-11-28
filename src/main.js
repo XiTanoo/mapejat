@@ -100,14 +100,14 @@ addEventListener('keydown', (e) => {
   else if (!$('ficha').hidden) cerrarFicha();
   else abrirPanel('');
 });
-// #mapas, #explora, #nosotros, #encargos, #tienda, #dona, #trabaja, #mapa=agua (a pantalla completa),
+// #mapas, #explora, #nosotros (o #sobre-mi, #cv), #encargos, #tienda, #dona, #mapa=agua (a pantalla completa),
 // #como=agua (su «Cómo está hecho»)
 function desdeHash() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('mapa=')) return abrirVisor(h.slice(5));
   if (h.startsWith('como=')) { abrirPanel('mapas', { hash: false }); return abrirDetalle(h.slice(5)); }
   if (PANELES.includes(h)) return abrirPanel(h, { hash: false });
-  const tab = { sobre: 'sobre', encargos: 'encargos', tienda: 'tienda', dona: 'dona', trabaja: 'trabaja' }[h];
+  const tab = { sobre: 'sobre', 'sobre-mi': 'sobre', cv: 'sobre', encargos: 'encargos', tienda: 'tienda', dona: 'dona' }[h];
   if (tab) { abrirPanel('nosotros', { hash: false }); pestana(tab); }
 }
 
@@ -118,7 +118,7 @@ function pestana(id) {
 }
 document.querySelectorAll('.pestanas [role=tab]').forEach((b) => b.addEventListener('click', () => {
   pestana(b.dataset.tab);
-  history.replaceState(null, '', `#${b.dataset.tab}`);
+  history.replaceState(null, '', `#${b.dataset.tab === 'sobre' ? 'sobre-mi' : b.dataset.tab}`);
 }));
 
 // ================= Explora los mapas =================
@@ -425,7 +425,7 @@ function pintarContacto() {
   const asunto = encodeURIComponent('Encargo de un mapa');
   const destino = CONTACTO.formulario || (CONTACTO.email && `mailto:${CONTACTO.email}?subject=${asunto}`);
   $('cta-contacto').innerHTML = destino
-    ? `<a class="boton" href="${escapar(destino)}"${CONTACTO.formulario ? ' target="_blank" rel="noopener"' : ''}>Cuéntanos tu idea</a>`
+    ? `<a class="boton" href="${escapar(destino)}"${CONTACTO.formulario ? ' target="_blank" rel="noopener"' : ''}>Cuéntame tu idea</a>`
       + (CONTACTO.email ? ` <span class="nota">o escribe a <a href="mailto:${escapar(CONTACTO.email)}">${escapar(CONTACTO.email)}</a></span>` : '')
     : '<button class="boton" type="button" disabled>Contacto próximamente</button>';
   if (PRENSA.length) {
