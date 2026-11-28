@@ -12,7 +12,8 @@
     "datos:actualizar": "python datos/procesar_explora.py --descargar",
     "mapas": "node scripts/mapas.mjs",
     "videos": "node scripts/videos.mjs",
-    "miniaturas": "node scripts/miniaturas.mjs"
+    "miniaturas": "node scripts/miniaturas.mjs",
+    "publicar": "node scripts/publicar.mjs"
   },
   "devDependencies": {
     "vite": "^6.0.0"
