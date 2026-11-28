@@ -21,7 +21,7 @@ for (const m of MAPAS) {
   }
   console.log(`· ${m.id}: compilando ${dir} → public/mapas/${m.id}`);
   const r = spawnSync('npx', ['vite', 'build', '--base', './', '--outDir', `"${salida}"`, '--emptyOutDir'],
-    { cwd: dir, stdio: 'inherit', shell: true });
+    { cwd: dir, stdio: 'inherit', shell: true, env: { ...process.env, BASE_PATH: './' } });
   if (r.status !== 0) { console.error(`  ${m.id}: falló la compilación`); fallos++; }
 }
 process.exit(fallos ? 1 : 0);

@@ -1,0 +1,17 @@
+{
+  "name": "Sendas 3D · Montaña y costa",
+  "short_name": "Sendas 3D",
+  "description": "Rutas de senderismo de montaña y costa en 3D, con avisos y fotos de la comunidad. Funciona sin conexión con las rutas descargadas.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1116",
+  "theme_color": "#0b1116",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

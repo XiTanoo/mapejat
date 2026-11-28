@@ -41,6 +41,7 @@ const TEXTOS = {
     'fuente': 'Fuente: {f}', 'buscar.nada': 'Nada con ese nombre en lo que está encendido.',
     'contacto.asunto': 'Encargo de un mapa', 'contacto.boton': 'Cuéntame tu idea', 'contacto.o': 'o escribe a',
     'contacto.pronto': 'Contacto próximamente',
+    'desarrollo': 'En desarrollo',
   },
   ca: {
     'titulo': 'Mapejat · València',
@@ -72,6 +73,7 @@ const TEXTOS = {
     'fuente': 'Font: {f}', 'buscar.nada': 'No hi ha res amb eixe nom en el que està encés.',
     'contacto.asunto': 'Encàrrec d\'un mapa', 'contacto.boton': 'Conta\'m la teua idea', 'contacto.o': 'o escriu a',
     'contacto.pronto': 'Contacte pròximament',
+    'desarrollo': 'En desenvolupament',
   },
   en: {
     'titulo': 'Mapejat · Valencia',
@@ -103,6 +105,7 @@ const TEXTOS = {
     'fuente': 'Source: {f}', 'buscar.nada': 'Nothing with that name in what is switched on.',
     'contacto.asunto': 'Map commission', 'contacto.boton': 'Tell me your idea', 'contacto.o': 'or write to',
     'contacto.pronto': 'Contact coming soon',
+    'desarrollo': 'In development',
   },
 };
 

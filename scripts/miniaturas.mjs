@@ -24,6 +24,8 @@ const TOMAS = {
   arbolado: { url: 'mapas/arbolado/index.html', espera: 22 },
   // las partículas necesitan unos segundos para dibujar las estelas; panel y leyenda se ocultan con SIN_UI
   golf: { url: 'mapas/golf/index.html', espera: 12 },
+  // el relieve y la ortofoto tardan en llegar; la vista inicial ya enseña los inicios de ruta
+  sendas: { url: 'mapas/sendas/index.html', espera: 25 },
 };
 
 // Oculta toda la interfaz y deja solo los lienzos del mapa

@@ -131,7 +131,7 @@ function pintarMapas() {
   $('lista-mapas').innerHTML = MAPAS.map((m) => `
     <button class="tarjeta" type="button" data-mapa="${m.id}">
       <span class="miniatura" aria-hidden="true">${miniatura(m)}</span>
-      <span class="t-lugar">${escapar(campo(m, 'lugar'))}</span>
+      <span class="t-lugar">${escapar(campo(m, 'lugar'))}${m.estado === 'desarrollo' ? ` <span class="etiqueta">${t('desarrollo')}</span>` : ''}</span>
       <span class="t-titulo">${escapar(campo(m, 'titulo'))}</span>
       <span class="t-texto">${escapar(campo(m, 'texto'))}</span>
       <span class="t-fuentes">${escapar(m.fuentes)}</span>
@@ -161,7 +161,7 @@ function abrirDetalle(id) {
         </div>
       </div>
       <div class="detalle-texto">
-        <span class="t-lugar">${escapar(campo(m, 'lugar'))}</span>
+        <span class="t-lugar">${escapar(campo(m, 'lugar'))}${m.estado === 'desarrollo' ? ` <span class="etiqueta">${t('desarrollo')}</span>` : ''}</span>
         <h3>${escapar(campo(m, 'titulo'))}</h3>
         <p>${escapar(campo(m, 'texto'))}</p>
         <h4>${t('det.como')}</h4>

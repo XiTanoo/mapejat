@@ -117,18 +117,74 @@ const TODOS = [
     ],
   },
   {
+    id: 'sendas',
+    carpeta: '../Sendas3D',
+    titulo: 'Sendas 3D',
+    lugar: 'Comunitat Valenciana',
+    texto: '375 rutas de senderismo de montaña y costa sobre el relieve en 3D, pintadas por pendiente, con su perfil y un recorrido a vista de pájaro.',
+    fuentes: 'OpenStreetMap · IGN (PNOA, MDT) · Cesium',
+    imagen: 'miniaturas/sendas.jpg',
+    como: [
+      ['Datos', 'Las rutas salen de OpenStreetMap (119 en Alacant, 104 en Castelló y 152 en València). El relieve es Cesium World Terrain y la ortofoto, el PNOA del IGN.'],
+      ['Proceso', 'Un script convierte cada ruta en un trazado con alturas y calcula distancia, desnivel, pendientes, tiempo MIDE y kilómetros-esfuerzo. En el navegador, CesiumJS pinta la ruta elegida por pendiente sobre el relieve y agrupa los puntos de inicio.'],
+      ['Sin conexión', 'Cada ruta se puede descargar con su franja de ortofoto y relieve del IGN para usarla sin cobertura en el monte. Las funciones de comunidad (opiniones, avisos, fotos) no están activas en esta versión.'],
+    ],
+    ca: {
+      titulo: 'Sendes 3D',
+      lugar: 'Comunitat Valenciana',
+      texto: '375 rutes de senderisme de muntanya i costa sobre el relleu en 3D, pintades per pendent, amb el seu perfil i un recorregut a vista d\'ocell.',
+      como: [
+        ['Dades', 'Les rutes ixen d\'OpenStreetMap (119 a Alacant, 104 a Castelló i 152 a València). El relleu és Cesium World Terrain i l\'ortofoto, el PNOA de l\'IGN.'],
+        ['Procés', 'Un script convertix cada ruta en un traçat amb altures i calcula distància, desnivell, pendents, temps MIDE i quilòmetres-esforç. En el navegador, CesiumJS pinta la ruta triada per pendent sobre el relleu i agrupa els punts d\'inici.'],
+        ['Sense connexió', 'Cada ruta es pot descarregar amb la seua franja d\'ortofoto i relleu de l\'IGN per a usar-la sense cobertura a la muntanya. Les funcions de comunitat (opinions, avisos, fotos) no estan actives en esta versió.'],
+      ],
+    },
+    en: {
+      titulo: 'Trails 3D',
+      lugar: 'Valencian Community',
+      texto: '375 mountain and coastal hiking routes on 3D terrain, coloured by slope, with their elevation profile and a bird\'s-eye flythrough.',
+      como: [
+        ['Data', 'Routes come from OpenStreetMap (119 in Alicante, 104 in Castellón and 152 in Valencia). Terrain is Cesium World Terrain and imagery is the IGN PNOA orthophoto.'],
+        ['Process', 'A script turns each route into a 3D track and computes distance, elevation gain, slopes, MIDE time and effort-kilometres. In the browser, CesiumJS paints the selected route by slope on the terrain and clusters the trailheads.'],
+        ['Offline', 'Each route can be downloaded with a strip of IGN imagery and terrain to use without coverage in the mountains. Community features (reviews, alerts, photos) are not active in this version.'],
+      ],
+    },
+  },
+  {
     id: 'golf',
-    oculto: true, // datos sintéticos hasta el login de Copernicus
+    // en desarrollo: usa datos de prueba hasta el login de Copernicus; la tarjeta y el detalle lo avisan
+    estado: 'desarrollo',
     carpeta: '../GolfValencia',
     titulo: 'Golf de València',
     lugar: 'Del Delta de l\'Ebre a Dénia',
     texto: 'Las corrientes y la temperatura del mar, ahora mismo y en los próximos cinco días: la Corriente del Norte, los remolinos y el agua frente a cada puerto.',
     fuentes: 'Copernicus Marine Service (IBI) · Puertos del Estado',
+    ca: {
+      titulo: 'Golf de València',
+      lugar: 'Del Delta de l\'Ebre a Dénia',
+      texto: 'Els corrents i la temperatura de la mar, ara mateix i en els pròxims cinc dies: el Corrent del Nord, els remolins i l\'aigua davant de cada port.',
+      como: [
+        ['Dades', 'El model oceànic IBI de Copernicus Marine, que mantenen Puertos del Estado i Mercator Océan: corrents de superfície, temperatura i nivell de la mar hora a hora, en una reixeta d\'uns 2,5 km, des del dia anterior fins a cinc dies de previsió.'],
+        ['Procés', 'Un script en Python retalla el golf i l\'empaqueta en un binari d\'uns 6 MB. En el navegador, milers de partícules es deixen portar pel corrent, interpolat en l\'espai i en el temps, i deixen una estela que s\'esvaïx: la brillantor és la velocitat i el color, la temperatura.'],
+        ['En desenvolupament', 'Ara mateix el mapa mostra un camp de prova, no dades reals. Quan estiga connectat a Copernicus mostrarà la mar d\'ara mateix.'],
+      ],
+    },
+    en: {
+      titulo: 'Gulf of Valencia',
+      lugar: 'From the Ebro Delta to Dénia',
+      texto: 'Sea currents and temperature, right now and over the next five days: the Northern Current, eddies and the water off every port.',
+      como: [
+        ['Data', 'The Copernicus Marine IBI ocean model, run by Puertos del Estado and Mercator Océan: surface currents, temperature and sea level hour by hour, on a grid of about 2.5 km, from the previous day to five days ahead.'],
+        ['Process', 'A Python script crops the gulf and packs it into a binary of about 6 MB. In the browser, thousands of particles drift with the current, interpolated in space and time, leaving a fading trail: brightness is speed and colour is temperature.'],
+        ['In development', 'For now the map shows a test field, not real data. Once connected to Copernicus it will show the sea right now.'],
+      ],
+    },
     imagen: 'miniaturas/golf.jpg',
     como: [
       ['Datos', 'El modelo oceánico IBI de Copernicus Marine, que mantienen Puertos del Estado y Mercator Océan: corrientes de superficie, temperatura y nivel del mar hora a hora, en una rejilla de unos 2,5 km, desde el día anterior hasta cinco días de previsión.'],
       ['Proceso', 'Un script en Python recorta el golfo y lo empaqueta en un binario de unos 6 MB. En el navegador, miles de partículas se dejan llevar por la corriente, interpolada en el espacio y en el tiempo, y dejan una estela que se desvanece: el brillo es la velocidad y el color, la temperatura.'],
       ['Ahora mismo', 'Los datos se descargan de nuevo con npm run datos. Es un modelo, no una medición: la costa del modelo es más gruesa que la real y en los puertos el detalle se pierde.'],
+      ['En desarrollo', 'De momento el mapa muestra un campo de prueba, no datos reales. Cuando esté conectado a Copernicus enseñará el mar de ahora mismo.'],
     ],
   },
 ];
