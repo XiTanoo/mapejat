@@ -23,8 +23,8 @@ const TOMAS = {
   agua: { url: 'mapas/agua/index.html?intro=0&t=0.5&paused=1#10.75/39.39/-0.44/-8/52', espera: 14 },
   arbolado: { url: 'mapas/arbolado/index.html', espera: 22 },
   // las partículas necesitan unos segundos para dibujar las estelas; panel y leyenda se ocultan con SIN_UI
-  // encuadre 16:9 sobre la zona con datos: del golfo de València a Menorca, sin el hueco al este de 4,6°E
-  golf: { url: 'mapas/golf/index.html?vista=-1.2,38.86,4.6,41.35', espera: 12 },
+  // encuadre 16:9 sobre la zona con datos: del golfo de València al mar abierto al este de Menorca
+  golf: { url: 'mapas/golf/index.html?vista=-0.8,38.65,6.05,41.7', espera: 12 },
   // el relieve y la ortofoto tardan en llegar; la vista inicial ya enseña los inicios de ruta
   sendas: { url: 'mapas/sendas/index.html', espera: 25 },
 };

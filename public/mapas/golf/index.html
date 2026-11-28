@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mar Balear</title>
-  <meta name="description" content="Las corrientes y la temperatura del mar Balear ahora mismo, del modelo IBI de Copernicus Marine: la Corriente del Norte, la Corriente Balear, los remolinos y el mar frente a cada puerto, de la Costa Brava a Dénia, Eivissa, Mallorca y Menorca." />
+  <meta name="description" content="Las corrientes y la temperatura del mar Balear ahora mismo, del modelo del Mediterráneo de Copernicus Marine: la Corriente del Norte, la Corriente Balear, los remolinos y el mar frente a cada puerto, de la Costa Brava a Dénia, Eivissa, Mallorca, Menorca y el mar abierto al este." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 6c2-2 4 2 7 0s5 2 7 0M1 11c2-2 4 2 7 0s5 2 7 0' stroke='%23eb903f' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-Boa5taAt.js"></script>
+  <script type="module" crossorigin src="./assets/index-DECUqP1x.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DXQvxSC0.css">
 </head>
 <body>
@@ -18,7 +18,7 @@
 
   <aside id="panel">
     <h1>Mar Balear</h1>
-    <p class="sub">Las corrientes del mar Balear, ahora mismo. Modelo IBI de Copernicus Marine: cada hora, cada 2,5 km.</p>
+    <p class="sub">Las corrientes del mar Balear, ahora mismo. Modelo del Mediterráneo de Copernicus Marine: cada hora, cada 4 km.</p>
     <p class="clave">Cada trazo es agua en movimiento: cuanto más <b>brillante</b>, más rápida. El <b>color</b> es la temperatura del mar.</p>
     <p id="aviso-prueba" class="aviso" hidden>Datos de prueba inventados para comprobar el mapa. Los reales se descargan con <code>npm run datos</code>.</p>
 
@@ -40,8 +40,8 @@
     </details>
     <details>
       <summary>Cómo está hecho</summary>
-      <p><b>Datos.</b> El modelo oceánico IBI de Copernicus Marine, que mantienen Puertos del Estado y Mercator Océan: corrientes de superficie, temperatura y nivel del mar cada hora, en una rejilla de 1/36° (unos 2,5 km), desde ayer hasta cinco días de previsión. Se actualiza cada día.</p>
-      <p><b>Proceso.</b> Un script en Python recorta el mar Balear y lo empaqueta en un binario de unos 16 MB. En el navegador, miles de partículas se dejan llevar por la corriente interpolada en el espacio y en el tiempo, y dejan una estela que se desvanece.</p>
+      <p><b>Datos.</b> El modelo oceánico del Mediterráneo (MED) de Copernicus Marine, que mantiene el CMCC: corrientes de superficie, temperatura y nivel del mar cada hora, en una rejilla de 1/24° (unos 4 km), desde ayer hasta cinco días de previsión. Se actualiza cada día.</p>
+      <p><b>Proceso.</b> Un script en Python recorta el mar Balear y lo empaqueta en un binario de unos 9 MB. En el navegador, miles de partículas se dejan llevar por la corriente interpolada en el espacio y en el tiempo, y dejan una estela que se desvanece.</p>
       <p><b>Ojo.</b> Es un modelo, no una medición: la costa del modelo es más gruesa que la real y en los puertos y desembocaduras el detalle se pierde.</p>
     </details>
     <p class="fuente" id="fuente"></p>
