@@ -302,3 +302,30 @@ body[data-panel="explora"] .pastilla-esquina { left: 392px; }
   .cv-herr { grid-template-columns: 1fr; gap: 0; }
   .cv-herr dd { margin-bottom: 8px; }
 }
+
+/* ---------- Idioma ---------- */
+/* bloques largos con una versión por idioma (data-solo): solo se ve la del idioma activo */
+html:not([data-idioma="es"]) [data-solo="es"],
+html:not([data-idioma="ca"]) [data-solo="ca"],
+html:not([data-idioma="en"]) [data-solo="en"] { display: none !important; }
+html:not([data-idioma]) [data-solo]:not([data-solo="es"]) { display: none !important; }
+
+/* selector ES · VA · EN, abajo a la derecha de la pantalla de inicio */
+.idiomas {
+  position: fixed; right: 16px; bottom: 28px; z-index: 14; display: inline-flex; gap: 2px; padding: 3px;
+  border-radius: 16px; border: 1px solid var(--borde);
+  background: rgba(18,18,18,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0; pointer-events: none; transition: opacity 1s .8s;
+}
+body.abierta .idiomas { opacity: 1; pointer-events: auto; }
+body.con-visor .idiomas { display: none; }
+.idiomas button {
+  height: 26px; min-width: 34px; padding: 0 8px; border: 0; border-radius: 13px; background: none; cursor: pointer;
+  color: var(--tinta-3); font-size: 11px; font-weight: 500; letter-spacing: .08em;
+}
+.idiomas button:hover { color: var(--tinta); }
+.idiomas button[aria-pressed="true"] { color: var(--tinta); background: rgba(235,144,63,.2); }
+.idiomas button:focus-visible { outline: 2px solid rgba(235,144,63,.6); outline-offset: 1px; }
+@media (max-width: 760px) {
+  .idiomas { right: 8px; bottom: 12px; }
+}
