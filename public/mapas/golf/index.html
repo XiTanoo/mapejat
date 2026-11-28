@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mar Balear</title>
-  <meta name="description" content="Las corrientes y la temperatura del mar Balear ahora mismo, del modelo del Mediterráneo de Copernicus Marine: la Corriente del Norte, la Corriente Balear, los remolinos y el mar frente a cada puerto, de la Costa Brava a Dénia, Eivissa, Mallorca, Menorca y el mar abierto al este." />
+  <title>Mar Mediterráneo</title>
+  <meta name="description" content="Las corrientes y la temperatura de todo el Mediterráneo ahora mismo, del modelo MED de Copernicus Marine: el agua atlántica que entra por Gibraltar, la Corriente del Norte, los giros y remolinos y el mar frente a cada puerto, de Gibraltar a Chipre." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 6c2-2 4 2 7 0s5 2 7 0M1 11c2-2 4 2 7 0s5 2 7 0' stroke='%23eb903f' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-DtvWrUGF.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DXQvxSC0.css">
+  <script type="module" crossorigin src="./assets/index-t99JObiF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DcucjNVM.css">
 </head>
 <body>
   <div id="mapa"></div>
   <canvas id="particulas" aria-hidden="true"></canvas>
 
   <aside id="panel">
-    <h1>Mar Balear</h1>
-    <p class="sub">Las corrientes del mar Balear, ahora mismo. Modelo del Mediterráneo de Copernicus Marine: cada hora, cada 4 km.</p>
+    <h1>Mar Mediterráneo</h1>
+    <p class="sub">Las corrientes de todo el Mediterráneo, ahora mismo. Modelo MED de Copernicus Marine: cada 3 horas, cada 8 km.</p>
     <p class="clave">Cada trazo es agua en movimiento: cuanto más <b>brillante</b>, más rápida. El <b>color</b> es la temperatura del mar.</p>
     <p id="aviso-prueba" class="aviso" hidden>Datos de prueba inventados para comprobar el mapa. Los reales se descargan con <code>npm run datos</code>.</p>
 
@@ -34,14 +34,15 @@
     <div class="dato"><div class="d-titulo">Temperatura del mar</div><div class="d-valor" id="d-temp">–</div><div class="d-nota" id="d-temp-nota"></div></div>
 
     <details>
-      <summary>Por qué el agua baja hacia el sur</summary>
-      <p>Por el borde de la plataforma continental, a unos 40–80 km de la costa, baja la <b>Corriente del Norte</b>: nace en el golfo de Génova, bordea Francia y Cataluña y cruza el golfo de València hacia el suroeste. Al llegar al canal de Eivissa, parte del agua sigue hacia el sur y parte gira hacia el noreste por el norte de las islas: es la <b>Corriente Balear</b>, que bordea Eivissa, Mallorca y Menorca y cierra el giro del mar Balear.</p>
-      <p>Cerca de la costa, sobre una plataforma ancha y poco profunda, el agua es más lenta y obedece sobre todo al viento: con levante se apila contra la playa y con poniente se aleja mar adentro. En el Mediterráneo casi no hay marea: el nivel del mar sube y baja unos centímetros, sobre todo por la presión del aire y el viento.</p>
+      <summary>Cómo se mueve el Mediterráneo</summary>
+      <p>El Mediterráneo pierde más agua por evaporación de la que le llega de ríos y lluvia, y lo compensa con el Atlántico: por el <b>estrecho de Gibraltar</b> entra agua atlántica, más dulce y ligera, que avanza por la superficie. Gira en los dos remolinos del mar de Alborán y sigue hacia el este pegada a la costa africana, la <b>Corriente de Argelia</b>, que suelta grandes remolinos mar adentro.</p>
+      <p>En el canal de Sicilia se reparte: una parte entra en el Tirreno y otra sigue hacia el Jónico y el mar de Levante, donde se calienta, se vuelve más salada y se hunde. De vuelta hacia el oeste por el norte, la <b>Corriente del Norte</b> bordea Liguria, Francia y Cataluña, cruza el golfo de València y, en parte, gira hacia las Baleares: es la <b>Corriente Balear</b>.</p>
+      <p>Cerca de la costa el agua es más lenta y obedece sobre todo al viento. En el Mediterráneo casi no hay marea: el nivel del mar sube y baja unos centímetros, sobre todo por la presión del aire y el viento.</p>
     </details>
     <details>
       <summary>Cómo está hecho</summary>
-      <p><b>Datos.</b> El modelo oceánico del Mediterráneo (MED) de Copernicus Marine, que mantiene el CMCC: corrientes de superficie, temperatura y nivel del mar cada hora, en una rejilla de 1/24° (unos 4 km), desde ayer hasta cinco días de previsión. Se actualiza cada día.</p>
-      <p><b>Proceso.</b> Un script en Python recorta el mar Balear y lo empaqueta en un binario de unos 9 MB. En el navegador, miles de partículas se dejan llevar por la corriente interpolada en el espacio y en el tiempo, y dejan una estela que se desvanece.</p>
+      <p><b>Datos.</b> El modelo oceánico del Mediterráneo (MED) de Copernicus Marine, que mantiene el CMCC: corrientes de superficie, temperatura y nivel del mar, desde ayer hasta cinco días de previsión. El modelo calcula cada hora en una rejilla de 1/24° (unos 4 km); para que todo el mar quepa en el navegador se promedia a 1/12° (unos 8 km) y se toma un instante cada 3 horas.</p>
+      <p><b>Proceso.</b> Un script en Python descarga solo esos trozos y los empaqueta en un binario de unos 20 MB (unos 7 MB al viajar comprimido). En el navegador, miles de partículas se dejan llevar por la corriente interpolada en el espacio y en el tiempo, y dejan una estela que se desvanece.</p>
       <p><b>Ojo.</b> Es un modelo, no una medición: la costa del modelo es más gruesa que la real y en los puertos y desembocaduras el detalle se pierde.</p>
     </details>
     <p class="fuente" id="fuente"></p>
@@ -69,6 +70,6 @@
     </div>
   </footer>
 
-  <div id="carga"><span class="c-nombre">Mar Balear</span><span class="c-sub" id="carga-msg">cargando el mar</span></div>
+  <div id="carga"><span class="c-nombre">Mar Mediterráneo</span><span class="c-sub" id="carga-msg">cargando el mar</span></div>
 </body>
 </html>
