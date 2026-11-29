@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mapejat · València</title>
+  <meta name="description" content="La historia de València en un mapa, mapas de datos de la ciudad y todo lo que hay a tu alrededor: transporte, servicios, comercio local y cultura." />
+  <!-- vista previa al compartir el enlace (LinkedIn, WhatsApp, X…) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://xitanoo.github.io/mapejat/" />
+  <meta property="og:title" content="Mapejat — interactive 3D data maps" />
+  <meta property="og:description" content="Live 3D data maps: València's buildings by year, the irrigation network of l'Horta, Mediterranean currents and 375 hiking trails on 3D terrain." />
+  <meta property="og:image" content="https://xitanoo.github.io/mapejat/portada.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='7' width='4' height='8' rx='1' fill='%23fdd3a3'/%3E%3Crect x='6' y='3' width='4' height='12' rx='1' fill='%23eb903f'/%3E%3Crect x='11' y='5' width='4' height='10' rx='1' fill='%239a4d1c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-DmwyuOJO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C515Oh7B.css">
+</head>
+<body>
+  <!-- El mapa de la historia de València (proyecto MapasDatos en modo ?portada) -->
+  <iframe id="mapa" title="Mapa de València" allow="fullscreen"></iframe>
+
+  <!-- Mientras carga: solo el nombre -->
+  <div id="telon" aria-hidden="true"><span class="marca">Mapejat</span><span class="telon-sub" data-i18n="telon.sub">cargando la ciudad</span></div>
+  <button id="saltar" type="button" data-i18n="saltar">Saltar</button>
+
+  <!-- Las cuatro verticales: aparecen al terminar la animación -->
+  <header id="barra">
+    <a class="vertical marca" href="#" data-panel="" aria-label="Mapejat, inicio" data-i18n-aria="inicio">Mapejat</a>
+    <button class="vertical" type="button" data-panel="mapas" aria-controls="panel-mapas" aria-expanded="false">
+      <span class="v-titulo" data-i18n="v.mapas">Explora los mapas</span><span class="v-sub" data-i18n="v.mapas.sub">datos de la ciudad, en mapas</span>
+    </button>
+    <button class="vertical" type="button" data-panel="explora" aria-controls="panel-explora" aria-expanded="false">
+      <span class="v-titulo" data-i18n="v.explora">Explora València</span><span class="v-sub" data-i18n="v.explora.sub">transporte, servicios, comercio</span>
+    </button>
+    <button class="vertical" type="button" data-panel="nosotros" aria-controls="panel-nosotros" aria-expanded="false">
+      <span class="v-titulo" data-i18n="v.yo">Sobre mí</span><span class="v-sub" data-i18n="v.yo.sub">cv · encargos · contacto</span>
+    </button>
+  </header>
+
+  <!-- Idioma de toda la web (src/i18n.js) -->
+  <div id="idiomas" class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="idioma"></div>
+
+  <!-- Explora los mapas -->
+  <section id="panel-mapas" class="panel" aria-label="Explora los mapas" data-i18n-aria="v.mapas" hidden>
+    <div class="panel-cabeza">
+      <h2 data-i18n="v.mapas">Explora los mapas</h2>
+      <p data-i18n="mapas.intro">Cada mapa cuenta una historia con datos abiertos.</p>
+    </div>
+    <div id="lista-mapas" class="tarjetas"></div>
+    <!-- Detalle de un mapa: vídeo y «Cómo está hecho» -->
+    <article id="detalle-mapa" class="detalle" hidden></article>
+  </section>
+
+  <!-- Explora València -->
+  <section id="panel-explora" class="panel" aria-label="Explora València" data-i18n-aria="v.explora" hidden>
+    <div class="panel-cabeza">
+      <h2 data-i18n="v.explora">Explora València</h2>
+      <p data-i18n="explora.intro">Elige qué quieres ver sobre el mapa.</p>
+    </div>
+    <label class="buscador">
+      <span class="sr" data-i18n="buscar">Buscar</span>
+      <input id="buscar" type="search" placeholder="Buscar en lo que está encendido" data-i18n-placeholder="buscar.ph" autocomplete="off" disabled />
+    </label>
+    <ol id="resultados" class="resultados" hidden></ol>
+    <div id="grupos"></div>
+    <p class="fuente" data-i18n-html="explora.fuente">Datos de © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a><span id="fecha-datos"></span>. ¿Falta algo o está mal? Se puede corregir en OpenStreetMap.</p>
+  </section>
+  <aside id="ficha" aria-live="polite" hidden></aside>
+
+  <!-- Sobre mí (el panel conserva el id «nosotros» para no romper enlaces antiguos).
+       Cada pestaña lleva un bloque por idioma (data-solo); el CSS muestra solo el del idioma activo. -->
+  <section id="panel-nosotros" class="panel" aria-label="Sobre mí" data-i18n-aria="v.yo" hidden>
+    <nav class="pestanas" role="tablist">
+      <button role="tab" type="button" data-tab="sobre" aria-selected="true" data-i18n="tab.sobre">Sobre mí</button>
+      <button role="tab" type="button" data-tab="encargos" aria-selected="false" data-i18n="tab.encargos">Encargos</button>
+      <button role="tab" type="button" data-tab="tienda" aria-selected="false" data-i18n="tab.tienda">Tienda</button>
+      <button role="tab" type="button" data-tab="dona" aria-selected="false" data-i18n="tab.dona">Dona</button>
+    </nav>
+    <div class="pestana cv" data-tab="sobre" role="tabpanel">
+      <header class="cv-cabeza">
+        <h2>Carlos García Pagán</h2>
+        <p class="cv-rol">3D Visualization Engineer</p>
+        <p class="cv-lugar">València</p>
+      </header>
+
+      <!-- ===== Castellano ===== -->
+      <div data-solo="es">
+        <p>Hago experiencias 3D interactivas para la web a partir de datos. Vengo del diseño industrial y del arte de
+          entornos para videojuegos AAA, y desarrollo con WebGL, Three.js, deck.gl, MapLibre y CesiumJS
+          (desarrollador certificado).</p>
+        <p>Me ocupo de todo el proceso: tratar los datos abiertos en Python, modelar y optimizar en 3D, dibujar en la
+          GPU y diseñar la interfaz que hace legible un dato espacial complejo. Mapejat es el ejemplo: cada mapa de esta
+          web está hecho así.</p>
+        <div class="cv-acciones">
+          <a class="boton" href="cv/CV_Carlos_Garcia_Pagan_EN.pdf" target="_blank" rel="noopener">Descargar CV (PDF, inglés)</a>
+          <a class="boton secundario" href="https://www.linkedin.com/in/carlosgpag%C3%A1n/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="boton secundario" href="https://www.artstation.com/carlosgpagan" target="_blank" rel="noopener">ArtStation</a>
+        </div>
+        <h3>Experiencia</h3>
+        <ol class="cv-lista">
+          <li><span class="cv-fecha">2022 – hoy</span><div><b>Freelance 3D Visualization Engineer y artista 3D</b><span class="cv-emp">Por cuenta propia · València</span>
+            <p>Diseño y desarrollo de Mapejat, de la tubería de datos a la publicación. Encargos de modelado, texturizado y visualización en tiempo real.</p></div></li>
+          <li><span class="cv-fecha">2025 – 2026</span><div><b>3D Designer, visualización de datos 3D</b><span class="cv-emp">Libelium</span>
+            <p>Gemelos digitales geoespaciales en CesiumJS que unen capas GIS, modelos BIM y sensores IoT en vivo. Arquitecturas de integración on-premise, híbridas y en la nube. Diseño y desarrollo de la interfaz de visualización.</p></div></li>
+          <li><span class="cv-fecha">2024 – 2025</span><div><b>3D Project Designer</b><span class="cv-emp">Vortex Aquatic Structures · Silla</span>
+            <p>Proyectos acuáticos recreativos para el mercado comercial en 2D y 3D, y entornos en Unreal Engine para presentarlos.</p></div></li>
+          <li><span class="cv-fecha">2023</span><div><b>3D Environment Artist (prácticas)</b><span class="cv-emp">Secret 6 · Madrid</span>
+            <p>Assets para una producción real y entornos urbanos e industriales realistas y optimizados, con revisión de los leads 3D.</p></div></li>
+          <li><span class="cv-fecha">2021 – 2022</span><div><b>Diseñador de producto</b><span class="cv-emp">ABH Dock Solutions · El Puig</span>
+            <p>Nuevos productos del concepto al modelo 3D y su configuración en el ERP (Business Central).</p></div></li>
+          <li><span class="cv-fecha">2019 – 2021</span><div><b>Diseñador de producto y gráfico</b><span class="cv-emp">Hasbro Iberia · València</span>
+            <p>Productos con licencia del concepto al render CGI, banners y creatividades.</p></div></li>
+          <li><span class="cv-fecha">2018 – 2019</span><div><b>Diseñador mecánico</b><span class="cv-emp">IT8 · Almussafes</span>
+            <p>Planos de utillaje para la fabricación de automóviles.</p></div></li>
+        </ol>
+        <h3>Herramientas</h3>
+        <dl class="cv-herr">
+          <dt>Web 3D</dt><dd>WebGL / WebGL2 · GLSL · Three.js · deck.gl · MapLibre GL · CesiumJS</dd>
+          <dt>Geoespacial y BIM</dt><dd>OSM · Catastro INSPIRE · MDT · georreferenciación · gemelos digitales · Revit</dd>
+          <dt>Desarrollo</dt><dd>TypeScript · JavaScript · Python (geopandas) · Vite · Git</dd>
+          <dt>Motores</dt><dd>Unreal Engine · Unity</dd>
+          <dt>3D y texturas</dt><dd>Blender · 3ds Max · Substance Painter · Substance Designer</dd>
+          <dt>Diseño</dt><dd>UI/UX de visualización de datos · Photoshop · Illustrator · InDesign</dd>
+        </dl>
+        <h3>Formación</h3>
+        <ol class="cv-lista">
+          <li><span class="cv-fecha">2022 – 2023</span><div><b>Máster en modelado y texturizado de entornos y props para videojuegos AAA</b><span class="cv-emp">Voxel School · Madrid (en remoto)</span></div></li>
+          <li><span class="cv-fecha">2012 – 2018</span><div><b>Grado en Ingeniería en Diseño Industrial y Desarrollo de Producto</b><span class="cv-emp">Universitat Politècnica de València</span></div></li>
+          <li><span class="cv-fecha">Certificado</span><div><b>Cesium Certified Developer</b><span class="cv-emp">Cesium</span></div></li>
+        </ol>
+        <h3>Idiomas</h3>
+        <p class="cv-idiomas">Español y francés nativos · inglés y valenciano, nivel profesional</p>
+      </div>
+
+      <!-- ===== Valencià ===== -->
+      <div data-solo="ca">
+        <p>Faig experiències 3D interactives per a la web a partir de dades. Vinc del disseny industrial i de l'art
+          d'entorns per a videojocs AAA, i desenvolupe amb WebGL, Three.js, deck.gl, MapLibre i CesiumJS
+          (desenvolupador certificat).</p>
+        <p>M'encarregue de tot el procés: tractar les dades obertes en Python, modelar i optimitzar en 3D, dibuixar en
+          la GPU i dissenyar la interfície que fa llegible una dada espacial complexa. Mapejat n'és l'exemple: cada mapa
+          d'esta web està fet així.</p>
+        <div class="cv-acciones">
+          <a class="boton" href="cv/CV_Carlos_Garcia_Pagan_EN.pdf" target="_blank" rel="noopener">Descarregar CV (PDF, anglés)</a>
+          <a class="boton secundario" href="https://www.linkedin.com/in/carlosgpag%C3%A1n/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="boton secundario" href="https://www.artstation.com/carlosgpagan" target="_blank" rel="noopener">ArtStation</a>
+        </div>
+        <h3>Experiència</h3>
+        <ol class="cv-lista">
+          <li><span class="cv-fecha">2022 – hui</span><div><b>Freelance 3D Visualization Engineer i artista 3D</b><span class="cv-emp">Per compte propi · València</span>
+            <p>Disseny i desenvolupament de Mapejat, des del tractament de dades fins a la publicació. Encàrrecs de modelatge, texturitzat i visualització en temps real.</p></div></li>
+          <li><span class="cv-fecha">2025 – 2026</span><div><b>3D Designer, visualització de dades 3D</b><span class="cv-emp">Libelium</span>
+            <p>Bessons digitals geoespacials en CesiumJS que unixen capes GIS, models BIM i sensors IoT en directe. Arquitectures d'integració on-premise, híbrides i en el núvol. Disseny i desenvolupament de la interfície de visualització.</p></div></li>
+          <li><span class="cv-fecha">2024 – 2025</span><div><b>3D Project Designer</b><span class="cv-emp">Vortex Aquatic Structures · Silla</span>
+            <p>Projectes aquàtics recreatius per al mercat comercial en 2D i 3D, i entorns en Unreal Engine per a presentar-los.</p></div></li>
+          <li><span class="cv-fecha">2023</span><div><b>3D Environment Artist (pràctiques)</b><span class="cv-emp">Secret 6 · Madrid</span>
+            <p>Assets per a una producció real i entorns urbans i industrials realistes i optimitzats, amb revisió dels leads 3D.</p></div></li>
+          <li><span class="cv-fecha">2021 – 2022</span><div><b>Dissenyador de producte</b><span class="cv-emp">ABH Dock Solutions · el Puig</span>
+            <p>Nous productes des del concepte fins al model 3D i la seua configuració en l'ERP (Business Central).</p></div></li>
+          <li><span class="cv-fecha">2019 – 2021</span><div><b>Dissenyador de producte i gràfic</b><span class="cv-emp">Hasbro Iberia · València</span>
+            <p>Productes amb llicència des del concepte fins al render CGI, bàners i creativitats.</p></div></li>
+          <li><span class="cv-fecha">2018 – 2019</span><div><b>Dissenyador mecànic</b><span class="cv-emp">IT8 · Almussafes</span>
+            <p>Plànols d'utillatge per a la fabricació d'automòbils.</p></div></li>
+        </ol>
+        <h3>Eines</h3>
+        <dl class="cv-herr">
+          <dt>Web 3D</dt><dd>WebGL / WebGL2 · GLSL · Three.js · deck.gl · MapLibre GL · CesiumJS</dd>
+          <dt>Geoespacial i BIM</dt><dd>OSM · Cadastre INSPIRE · MDT · georeferenciació · bessons digitals · Revit</dd>
+          <dt>Desenvolupament</dt><dd>TypeScript · JavaScript · Python (geopandas) · Vite · Git</dd>
+          <dt>Motors</dt><dd>Unreal Engine · Unity</dd>
+          <dt>3D i textures</dt><dd>Blender · 3ds Max · Substance Painter · Substance Designer</dd>
+          <dt>Disseny</dt><dd>UI/UX de visualització de dades · Photoshop · Illustrator · InDesign</dd>
+        </dl>
+        <h3>Formació</h3>
+        <ol class="cv-lista">
+          <li><span class="cv-fecha">2022 – 2023</span><div><b>Màster en modelatge i texturitzat d'entorns i props per a videojocs AAA</b><span class="cv-emp">Voxel School · Madrid (a distància)</span></div></li>
+          <li><span class="cv-fecha">2012 – 2018</span><div><b>Grau en Enginyeria en Disseny Industrial i Desenvolupament de Productes</b><span class="cv-emp">Universitat Politècnica de València</span></div></li>
+          <li><span class="cv-fecha">Certificat</span><div><b>Cesium Certified Developer</b><span class="cv-emp">Cesium</span></div></li>
+        </ol>
+        <h3>Idiomes</h3>
+        <p class="cv-idiomas">Castellà i francés nadius · anglés i valencià, nivell professional</p>
+      </div>
+
+      <!-- ===== English ===== -->
+      <div data-solo="en">
+        <p>I build interactive, data-driven 3D experiences for the web. I come from industrial design and AAA
+          environment art, and I develop with WebGL, Three.js, deck.gl, MapLibre and CesiumJS (certified
+          developer).</p>
+        <p>I cover the whole pipeline: processing open data in Python, 3D modelling and optimisation, GPU rendering,
+          and the interface that makes complex spatial data readable. Mapejat is the proof: every map on this site is
+          made this way.</p>
+        <div class="cv-acciones">
+          <a class="boton" href="cv/CV_Carlos_Garcia_Pagan_EN.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+          <a class="boton secundario" href="https://www.linkedin.com/in/carlosgpag%C3%A1n/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="boton secundario" href="https://www.artstation.com/carlosgpagan" target="_blank" rel="noopener">ArtStation</a>
+        </div>
+        <h3>Experience</h3>
+        <ol class="cv-lista">
+          <li><span class="cv-fecha">2022 – now</span><div><b>Freelance 3D Visualization Engineer &amp; 3D Artist</b><span class="cv-emp">Self-employed · Valencia</span>
+            <p>Design and development of Mapejat, from data pipeline to deployment. Commissions in 3D modelling, texturing and real-time visualization.</p></div></li>
+          <li><span class="cv-fecha">2025 – 2026</span><div><b>3D Designer, 3D Data Visualization</b><span class="cv-emp">Libelium</span>
+            <p>Geospatial digital twins in CesiumJS merging GIS layers, BIM models and live IoT sensor data. Integration architectures on-premise, hybrid and in the cloud. Design and development of the visualization UI.</p></div></li>
+          <li><span class="cv-fecha">2024 – 2025</span><div><b>3D Project Designer</b><span class="cv-emp">Vortex Aquatic Structures · Silla</span>
+            <p>Recreational aquatic projects for the commercial market in 2D and 3D, with Unreal Engine environments to present them.</p></div></li>
+          <li><span class="cv-fecha">2023</span><div><b>3D Environment Artist (internship)</b><span class="cv-emp">Secret 6 · Madrid</span>
+            <p>Assets for a real production and realistic, optimised urban and industrial environments, reviewed by 3D leads.</p></div></li>
+          <li><span class="cv-fecha">2021 – 2022</span><div><b>Product Designer</b><span class="cv-emp">ABH Dock Solutions · El Puig</span>
+            <p>New products from concept to 3D model, and their configuration in the ERP (Business Central).</p></div></li>
+          <li><span class="cv-fecha">2019 – 2021</span><div><b>Product &amp; Graphic Designer</b><span class="cv-emp">Hasbro Iberia · Valencia</span>
+            <p>Licensed products from concept to CGI render, banners and marketing creatives.</p></div></li>
+          <li><span class="cv-fecha">2018 – 2019</span><div><b>Mechanical Designer</b><span class="cv-emp">IT8 · Almussafes</span>
+            <p>Tooling plans for automobile manufacturing.</p></div></li>
+        </ol>
+        <h3>Tools</h3>
+        <dl class="cv-herr">
+          <dt>Web 3D</dt><dd>WebGL / WebGL2 · GLSL · Three.js · deck.gl · MapLibre GL · CesiumJS</dd>
+          <dt>Geospatial &amp; BIM</dt><dd>OSM · Catastro INSPIRE · DEM · georeferencing · digital twins · Revit</dd>
+          <dt>Development</dt><dd>TypeScript · JavaScript · Python (geopandas) · Vite · Git</dd>
+          <dt>Engines</dt><dd>Unreal Engine · Unity</dd>
+          <dt>3D &amp; texturing</dt><dd>Blender · 3ds Max · Substance Painter · Substance Designer</dd>
+          <dt>Design</dt><dd>UI/UX for data visualization · Photoshop · Illustrator · InDesign</dd>
+        </dl>
+        <h3>Education</h3>
+        <ol class="cv-lista">
+          <li><span class="cv-fecha">2022 – 2023</span><div><b>Master's in Modelling &amp; Texturing of Environments and Props for AAA Video Games</b><span class="cv-emp">Voxel School · Madrid (remote)</span></div></li>
+          <li><span class="cv-fecha">2012 – 2018</span><div><b>Degree in Industrial Design Engineering &amp; Product Development</b><span class="cv-emp">Universitat Politècnica de València</span></div></li>
+          <li><span class="cv-fecha">Certificate</span><div><b>Cesium Certified Developer</b><span class="cv-emp">Cesium</span></div></li>
+        </ol>
+        <h3>Languages</h3>
+        <p class="cv-idiomas">Spanish and French native · English and Valencian, professional</p>
+      </div>
+
+      <div id="prensa" hidden><h3 data-i18n="prensa">Se ha publicado en</h3><ul></ul></div>
+    </div>
+
+    <div class="pestana" data-tab="encargos" role="tabpanel" hidden>
+      <div data-solo="es">
+        <h2>Encarga un mapa</h2>
+        <p>Hago mapas de datos e historia urbana a medida, con la misma técnica que los de esta web.</p>
+        <ul class="lista-encargos">
+          <li><b>El crecimiento de tu municipio o barrio</b><span>Edificio a edificio, del primer núcleo a hoy, en 3D y en vídeo.</span></li>
+          <li><b>Mapas para exposiciones y museos</b><span>Piezas interactivas o vídeos para pantalla, con datos y fuentes históricas.</span></li>
+          <li><b>Visualización de proyectos</b><span>Urbanismo, inmobiliario o infraestructuras sobre el contexto real de la ciudad.</span></li>
+          <li><b>Gemelos digitales</b><span>GIS, BIM y sensores en un visor 3D web, sobre CesiumJS.</span></li>
+          <li><b>Datos públicos que se entienden</b><span>Para medios, administraciones y asociaciones: de una tabla a un mapa que cuenta algo.</span></li>
+        </ul>
+      </div>
+      <div data-solo="ca">
+        <h2>Encarrega un mapa</h2>
+        <p>Faig mapes de dades i d'història urbana a mida, amb la mateixa tècnica que els d'esta web.</p>
+        <ul class="lista-encargos">
+          <li><b>El creixement del teu municipi o barri</b><span>Edifici a edifici, del primer nucli a hui, en 3D i en vídeo.</span></li>
+          <li><b>Mapes per a exposicions i museus</b><span>Peces interactives o vídeos per a pantalla, amb dades i fonts històriques.</span></li>
+          <li><b>Visualització de projectes</b><span>Urbanisme, immobiliari o infraestructures sobre el context real de la ciutat.</span></li>
+          <li><b>Bessons digitals</b><span>GIS, BIM i sensors en un visor 3D web, sobre CesiumJS.</span></li>
+          <li><b>Dades públiques que s'entenen</b><span>Per a mitjans, administracions i associacions: d'una taula a un mapa que conta alguna cosa.</span></li>
+        </ul>
+      </div>
+      <div data-solo="en">
+        <h2>Commission a map</h2>
+        <p>I make custom data and urban-history maps, with the same techniques as the ones on this site.</p>
+        <ul class="lista-encargos">
+          <li><b>How your town or neighbourhood grew</b><span>Building by building, from the first settlement to today, in 3D and on video.</span></li>
+          <li><b>Maps for exhibitions and museums</b><span>Interactive pieces or screen videos, built on data and historical sources.</span></li>
+          <li><b>Project visualization</b><span>Urban planning, real estate or infrastructure in the real context of the city.</span></li>
+          <li><b>Digital twins</b><span>GIS, BIM and sensors in a web 3D viewer, built on CesiumJS.</span></li>
+          <li><b>Public data people understand</b><span>For media, public bodies and associations: from a table to a map that tells something.</span></li>
+        </ul>
+      </div>
+      <p class="cta-contacto" id="cta-contacto"></p>
+      <p class="nota" data-solo="es">Puedes ver cómo está hecho cada mapa en «Explora los mapas».</p>
+      <p class="nota" data-solo="ca">Pots veure com està fet cada mapa en «Explora els mapes».</p>
+      <p class="nota" data-solo="en">You can see how each map is made in «Explore the maps».</p>
+    </div>
+    <div class="pestana" data-tab="tienda" role="tabpanel" hidden>
+      <h2 data-i18n="tab.tienda">Tienda</h2>
+      <p data-solo="es">Láminas e impresiones de los mapas. Muy pronto.</p>
+      <p data-solo="ca">Làmines i impressions dels mapes. Molt prompte.</p>
+      <p data-solo="en">Prints of the maps. Very soon.</p>
+      <button class="boton" type="button" disabled data-i18n="proximamente">Próximamente</button>
+    </div>
+    <div class="pestana" data-tab="dona" role="tabpanel" hidden>
+      <h2 data-i18n="tab.dona">Dona</h2>
+      <p data-solo="es">Los mapas son gratuitos y sin publicidad. Si te sirven, puedes ayudarme a mantenerlos y a hacer más.</p>
+      <p data-solo="ca">Els mapes són gratuïts i sense publicitat. Si et servixen, pots ajudar-me a mantindre'ls i a fer-ne més.</p>
+      <p data-solo="en">The maps are free and ad-free. If you find them useful, you can help me keep them running and make more.</p>
+      <button class="boton" type="button" disabled data-i18n="proximamente">Próximamente</button>
+    </div>
+  </section>
+
+  <!-- Visor: un mapa del catálogo a pantalla completa -->
+  <div id="visor" hidden>
+    <!-- barra propia encima del mapa, para no tapar los controles de ningún mapa -->
+    <header class="visor-barra">
+      <button id="visor-volver" type="button" class="pastilla"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="visor.volver">Volver al inicio</span></button>
+      <span id="visor-titulo" class="visor-titulo"></span>
+    </header>
+    <iframe id="visor-mapa" title="Mapa"></iframe>
+  </div>
+
+  <!-- Compartir la vista actual (cámara + filtros) -->
+  <button id="compartir" class="pastilla-esquina" type="button" title="Copia un enlace a lo que estás viendo" data-i18n-title="compartir.title">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M7 4.5l1.2-1.2a2.5 2.5 0 0 1 3.5 3.5L10.5 8M9 11.5l-1.2 1.2a2.5 2.5 0 0 1-3.5-3.5L5.5 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span data-i18n="compartir">Compartir esta vista</span>
+  </button>
+  <div id="tostada" role="status" hidden></div>
+
+  <div id="aviso" role="alert" hidden></div>
+
+</body>
+</html>

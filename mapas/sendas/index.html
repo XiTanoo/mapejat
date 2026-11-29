@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sendas 3D</title>
+    <meta name="description" content="Rutas de senderismo de montaña y costa en 3D, con opiniones, avisos, puntos de interés y fotos de la comunidad." />
+    <!-- App instalable en el móvil (añadir a la pantalla de inicio) -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0b1116" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Sendas 3D" />
+    <script type="module" crossorigin src="./assets/index-CeXp-kvr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CDTtGFAO.css">
+  </head>
+  <body>
+    <div id="cesium"></div>
+
+    <!-- Barra superior: marca · buscador · tipo de ruta · importar · usuario -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <path d="M2 26 12 9l5 8 3-4 10 13z" fill="#ff7a3d" />
+          <path d="M2 26c6-3 10-1 15-3s9-1 13 0v3H2z" fill="#26c6f0" />
+          <path d="M9 22c3-2 5-6 8-7s4 2 7 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2" />
+        </svg>
+        <div><b>Sendas 3D</b><small>Montaña y costa</small></div>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+        <input id="q" type="search" placeholder="Buscar rutas, zonas o etiquetas…" autocomplete="off" />
+      </label>
+      <div class="seg" id="kindSeg" role="group" aria-label="Tipo de ruta">
+        <button data-kind="all" class="on">Todas</button>
+        <button data-kind="mountain" title="Montaña">⛰️ <span>Montaña</span></button>
+        <button data-kind="coast" title="Costa">🌊 <span>Costa</span></button>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="drawBtn" title="Dibujar una ruta nueva sobre el mapa">✎ Dibujar ruta</button>
+        <button class="btn" id="importBtn" title="Publicar rutas a partir de archivos GPX">⤒ Importar GPX</button>
+        <input type="file" id="gpxFile" accept=".gpx,application/gpx+xml" multiple hidden />
+        <button class="user" id="userBtn" title="Tu cuenta"></button>
+      </div>
+    </header>
+
+    <!-- Listado de rutas / ficha de la ruta -->
+    <aside class="side" id="side"></aside>
+    <!-- Móvil: plegar el panel para ver el mapa -->
+    <button class="sheet-btn" id="sheetBtn"></button>
+
+    <!-- Perfil de altitud y recorrido 3D -->
+    <section class="profile-dock">
+      <div class="profile-head">
+        <div class="profile-title" id="profileTitle"></div>
+        <div class="legend" id="legend"></div>
+        <div class="tour">
+          <select id="speedSel" aria-label="Velocidad del recorrido">
+            <option value="0.5">×0,5</option>
+            <option value="1" selected>×1</option>
+            <option value="2">×2</option>
+            <option value="4">×4</option>
+          </select>
+          <button class="btn" id="offlineBtn" title="Usar esta ruta sin conexión">⤓ Offline</button>
+          <button class="btn primary" id="playBtn">▶ Recorrido 3D</button>
+        </div>
+      </div>
+      <div class="profile-wrap">
+        <canvas id="profile"></canvas>
+        <div class="profile-tip" id="profileTip"></div>
+      </div>
+    </section>
+
+    <div class="addbar hidden" id="addbar"></div>
+    <div class="addbar hidden" id="drawbar"></div>
+    <div class="coords" id="coords"></div>
+    <a class="legal" href="privacidad.html" target="_blank" rel="noopener">Privacidad y normas</a>
+
+    <!-- Controles de cámara -->
+    <div class="camctl">
+      <button id="home" title="Vista general"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z" /></svg></button>
+      <button id="zoomIn" title="Acercar">+</button>
+      <button id="zoomOut" title="Alejar">−</button>
+      <button id="north" title="Orientar al norte"><svg viewBox="0 0 24 24" width="16" height="16" id="northIcon"><path fill="#ff3b8d" d="M12 2l4 10h-8z" /><path fill="currentColor" opacity=".55" d="M12 22l-4-10h8z" /></svg></button>
+      <button id="gpsBtn" title="Mi ubicación"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2" /><circle class="gps-core" cx="12" cy="12" r="3" fill="currentColor" /><path stroke="currentColor" stroke-width="2" d="M12 1v4M12 19v4M1 12h4M19 12h4" /></svg></button>
+    </div>
+    <div class="gps-card hidden" id="gpsCard" aria-live="polite"></div>
+    <div class="offline-badge">⛰ Mapa descargado (sin conexión)</div>
+
+    <div class="dropzone hidden" id="dropzone"><div>⤒<b>Suelta aquí tus archivos GPX</b><span>Puedes soltar muchos a la vez</span></div></div>
+    <div class="toasts" id="toasts"></div>
+    <div class="modal-back hidden" id="modal"></div>
+    <div class="lightbox hidden" id="lightbox"></div>
+
+    <div class="loader" id="loader">
+      <svg viewBox="0 0 32 32" width="56" height="56" aria-hidden="true"><path d="M2 26 12 9l5 8 3-4 10 13z" fill="#ff7a3d" /><path d="M2 26c6-3 10-1 15-3s9-1 13 0v3H2z" fill="#26c6f0" /></svg>
+      <div class="loader-bar"><i></i></div>
+      <div>Cargando rutas de montaña y costa…</div>
+    </div>
+  </body>
+</html>

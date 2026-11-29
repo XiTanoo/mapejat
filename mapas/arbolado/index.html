@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arbolado de València</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-BQxAgeNn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-b4B22QKZ.css">
+  </head>
+  <body>
+    <div id="cesium"></div>
+
+    <!-- Marca -->
+    <header class="brand card">
+      <div class="brand-name">Arbolado de València</div>
+      <div class="brand-sub">Jardí del Túria · inventario municipal</div>
+    </header>
+
+    <!-- Modos de color -->
+    <nav class="modes" id="modes"></nav>
+
+    <!-- Herramientas -->
+    <div class="tools">
+      <div class="seg" id="base">
+        <button data-base="terrain" class="on" title="Relieve, ortofoto y edificios con el arbolado 3D del inventario">Inventario 3D</button>
+        <button data-base="photo" title="Malla 3D fotorrealista de Cesium ion (incluye los árboles reales)">Fotorrealista</button>
+      </div>
+      <button class="tool" id="home" title="Vista general del jardín">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+      </button>
+    </div>
+
+    <!-- Panel -->
+    <aside class="panel card">
+      <nav class="ptabs" id="tabs"></nav>
+      <div class="pbody" id="panel"></div>
+      <footer class="pfoot" id="pfoot"></footer>
+    </aside>
+
+    <!-- Ficha del árbol -->
+    <section class="sheet card" id="sheet" hidden></section>
+
+    <!-- Cinta del río: tramos de oeste a este -->
+    <footer class="river card">
+      <div class="river-head">
+        <span class="river-title">Tramos del jardín <small>oeste → este</small></span>
+        <span class="river-metric" id="riverMetric"></span>
+        <button class="river-all" id="riverAll">Todo el jardín</button>
+      </div>
+      <div class="ribbon" id="ribbon"></div>
+    </footer>
+
+    <div class="loader" id="loader">
+      <div class="loader-name">Arbolado de València</div>
+      <div class="loader-msg" id="loaderMsg">Cargando el inventario</div>
+    </div>
+  </body>
+</html>

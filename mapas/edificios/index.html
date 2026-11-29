@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>València, edificio a edificio</title>
+  <meta name="description" content="Los 60.000 edificios de València y l'Horta en 3D, creciendo desde la Valentia romana hasta hoy. Datos del Catastro y OpenStreetMap." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='7' width='4' height='8' rx='1' fill='%23fdd3a3'/%3E%3Crect x='6' y='3' width='4' height='12' rx='1' fill='%23eb903f'/%3E%3Crect x='11' y='5' width='4' height='10' rx='1' fill='%239a4d1c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-BjLYoYfd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-s2RxMqmb.css">
+</head>
+<body>
+  <div id="mapa"></div>
+
+  <section id="cronologia" class="ocultable" aria-label="Cronología">
+    <div class="crono-mandos">
+      <button id="play" class="redondo" aria-label="Reproducir">
+        <svg viewBox="0 0 16 16" width="14" height="14"><path id="play-icono" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+      </button>
+      <div class="anyo-caja">
+        <div class="anyo" id="anyo">2025</div>
+        <div class="anyo-sub" id="anyo-sub">la ciudad hoy</div>
+      </div>
+    </div>
+    <div class="linea" id="linea" role="slider" tabindex="0" aria-label="Año" aria-valuemin="-160" aria-valuemax="2025" aria-valuenow="2025">
+      <div class="hitos" id="hitos"></div>
+      <div class="histo" id="histo"></div>
+      <div class="cabezal" id="cabezal"><span></span></div>
+      <div class="ejes" id="ejes"></div>
+    </div>
+  </section>
+
+  <div id="hito-actual" aria-live="polite"></div>
+  <div id="anyo-cine" aria-hidden="true"><span>València</span><b id="anyo-cine-n">2025</b></div>
+  <aside id="ficha" class="ocultable" aria-live="polite"></aside>
+  <div id="tooltip" role="tooltip"></div>
+  <div id="cargando">Cargando València…</div>
+
+  <!-- Intro: vídeo pregrabado (npm run grabar) que al terminar da paso al mapa real -->
+  <div id="intro">
+    <video id="intro-video" muted playsinline preload="auto" disablepictureinpicture></video>
+    <button id="saltar" class="chip">Saltar intro</button>
+    <div class="intro-esperando">Preparando el mapa…</div>
+    <div class="intro-creditos">Edificios © Dirección General del Catastro · Calles © OpenStreetMap · Mapa base © CARTO</div>
+  </div>
+  <div id="creditos-redes">Datos: Catastro · OpenStreetMap · CARTO</div>
+
+</body>
+</html>

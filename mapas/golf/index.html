@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mar Mediterráneo</title>
+  <meta name="description" content="Las corrientes y la temperatura de todo el Mediterráneo ahora mismo, del modelo MED de Copernicus Marine: el agua atlántica que entra por Gibraltar, la Corriente del Norte, los giros y remolinos y el mar frente a cada puerto, de Gibraltar a Chipre." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 6c2-2 4 2 7 0s5 2 7 0M1 11c2-2 4 2 7 0s5 2 7 0' stroke='%23eb903f' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-t99JObiF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DcucjNVM.css">
+</head>
+<body>
+  <div id="mapa"></div>
+  <canvas id="particulas" aria-hidden="true"></canvas>
+
+  <aside id="panel">
+    <h1>Mar Mediterráneo</h1>
+    <p class="sub">Las corrientes de todo el Mediterráneo, ahora mismo. Modelo MED de Copernicus Marine: cada 3 horas, cada 8 km.</p>
+    <p class="clave">Cada trazo es agua en movimiento: cuanto más <b>brillante</b>, más rápida. El <b>color</b> es la temperatura del mar.</p>
+    <p id="aviso-prueba" class="aviso" hidden>Datos de prueba inventados para comprobar el mapa. Los reales se descargan con <code>npm run datos</code>.</p>
+
+    <section class="tarjeta" aria-live="polite">
+      <div class="t-cabeza"><b>Port de València</b><span>frente a la bocana</span></div>
+      <div class="t-grande"><span id="puerto-temp">–</span><small id="puerto-corriente"></small></div>
+      <div class="t-linea" id="puerto-nivel"></div>
+      <svg id="curva" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="t-pie"><span>nivel del mar · ventana de 6 días</span><span id="curva-ahora"></span></div>
+    </section>
+
+    <div class="dato"><div class="d-titulo">Corriente más rápida del mar</div><div class="d-valor" id="d-rapida">–</div><div class="d-nota" id="d-rapida-nota"></div></div>
+    <div class="dato"><div class="d-titulo">Temperatura del mar</div><div class="d-valor" id="d-temp">–</div><div class="d-nota" id="d-temp-nota"></div></div>
+
+    <details>
+      <summary>Cómo se mueve el Mediterráneo</summary>
+      <p>El Mediterráneo pierde más agua por evaporación de la que le llega de ríos y lluvia, y lo compensa con el Atlántico: por el <b>estrecho de Gibraltar</b> entra agua atlántica, más dulce y ligera, que avanza por la superficie. Gira en los dos remolinos del mar de Alborán y sigue hacia el este pegada a la costa africana, la <b>Corriente de Argelia</b>, que suelta grandes remolinos mar adentro.</p>
+      <p>En el canal de Sicilia se reparte: una parte entra en el Tirreno y otra sigue hacia el Jónico y el mar de Levante, donde se calienta, se vuelve más salada y se hunde. De vuelta hacia el oeste por el norte, la <b>Corriente del Norte</b> bordea Liguria, Francia y Cataluña, cruza el golfo de València y, en parte, gira hacia las Baleares: es la <b>Corriente Balear</b>.</p>
+      <p>Cerca de la costa el agua es más lenta y obedece sobre todo al viento. En el Mediterráneo casi no hay marea: el nivel del mar sube y baja unos centímetros, sobre todo por la presión del aire y el viento.</p>
+    </details>
+    <details>
+      <summary>Cómo está hecho</summary>
+      <p><b>Datos.</b> El modelo oceánico del Mediterráneo (MED) de Copernicus Marine, que mantiene el CMCC: corrientes de superficie, temperatura y nivel del mar, desde ayer hasta cinco días de previsión. El modelo calcula cada hora en una rejilla de 1/24° (unos 4 km); para que todo el mar quepa en el navegador se promedia a 1/12° (unos 8 km) y se toma un instante cada 3 horas.</p>
+      <p><b>Proceso.</b> Un script en Python descarga solo esos trozos y los empaqueta en un binario de unos 20 MB (unos 7 MB al viajar comprimido). En el navegador, miles de partículas se dejan llevar por la corriente interpolada en el espacio y en el tiempo, y dejan una estela que se desvanece.</p>
+      <p><b>Ojo.</b> Es un modelo, no una medición: la costa del modelo es más gruesa que la real y en los puertos y desembocaduras el detalle se pierde.</p>
+    </details>
+    <p class="fuente" id="fuente"></p>
+  </aside>
+
+  <div id="leyenda">
+    <div class="l-titulo">Temperatura del mar</div>
+    <div class="l-rampa" id="l-rampa"></div>
+    <div class="l-marcas" id="l-marcas"></div>
+    <div class="l-nota">Más brillante, más rápida</div>
+  </div>
+
+  <nav id="atajos" aria-label="Zonas del mar"></nav>
+
+  <footer id="tiempo">
+    <button id="play" type="button" aria-label="Reproducir"><svg viewBox="0 0 16 16"><path id="play-icono" d="M4 2.5v11l9-5.5z" /></svg></button>
+    <div class="t-fecha"><b id="fecha">–</b><span id="etiqueta-ahora"></span></div>
+    <div class="t-pista">
+      <input id="hora" type="range" min="0" max="1" step="0.01" value="0" aria-label="Hora" />
+      <div id="marca-ahora" class="marca-ahora" aria-hidden="true"></div>
+    </div>
+    <button id="ir-ahora" type="button" class="chip">Ahora</button>
+    <div class="seg" id="velocidad" role="group" aria-label="Velocidad">
+      <button type="button" data-v="1" class="on">1 h/s</button><button type="button" data-v="3">3 h/s</button><button type="button" data-v="6">6 h/s</button>
+    </div>
+  </footer>
+
+  <div id="carga"><span class="c-nombre">Mar Mediterráneo</span><span class="c-sub" id="carga-msg">cargando el mar</span></div>
+</body>
+</html>
