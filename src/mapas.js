@@ -51,6 +51,7 @@ const TODOS = [
   {
     id: 'agua',
     carpeta: '../AguaValencia',
+    estado: 'desarrollo',
     titulo: 'L\'aigua de l\'Horta',
     lugar: 'València, l\'Horta, l\'Albufera y la Ribera',
     texto: 'Ríos, acequias y brazales en 3D: la altura de cada cauce es su caudal a lo largo del año y el color, la temperatura del agua.',
@@ -152,8 +153,6 @@ const TODOS = [
   },
   {
     id: 'golf',
-    // en desarrollo: datos reales, pero descargados a mano; la tarjeta y el detalle lo avisan
-    estado: 'desarrollo',
     carpeta: '../GolfValencia',
     titulo: 'Mar Mediterráneo',
     lugar: 'De Gibraltar a Chipre',
@@ -185,6 +184,45 @@ const TODOS = [
       ['Proceso', 'Un script en Python descarga solo esos trozos y los empaqueta en un binario de unos 20 MB. En el navegador, miles de partículas se dejan llevar por la corriente, interpolada en el espacio y en el tiempo, y dejan una estela que se desvanece: el brillo es la velocidad y el color, la temperatura.'],
       ['Ahora mismo', 'Los datos se descargan de nuevo con npm run datos. Es un modelo, no una medición: la costa del modelo es más gruesa que la real y en los puertos el detalle se pierde.'],
       ['En desarrollo', 'Los datos son reales, pero de momento se descargan a mano: la previsión cubre los días en que se bajaron. El siguiente paso es que se actualicen solos cada día.'],
+    ],
+  },
+  {
+    id: 'devesa',
+    // en desarrollo: el escenario (focos, medios, sensores, previsión) es simulado; la tarjeta y el detalle lo avisan
+    estado: 'desarrollo',
+    carpeta: '../GemeloDehesaSaler',
+    titulo: 'Incendios en la Devesa',
+    lugar: 'Devesa del Saler, Parc Natural de l\'Albufera',
+    texto: 'Un gemelo digital en 3D para vigilar y coordinar un incendio forestal en la Devesa: focos y propagación según el viento, humo y calidad del aire, medios aéreos cargando agua en l\'Albufera y una previsión de 72 horas para cada equipo.',
+    fuentes: 'Cesium · Esri World Imagery · escenario simulado',
+    ca: {
+      titulo: 'Incendis a la Devesa',
+      lugar: 'Devesa del Saler, Parc Natural de l\'Albufera',
+      texto: 'Un bessó digital en 3D per a vigilar i coordinar un incendi forestal a la Devesa: focus i propagació segons el vent, fum i qualitat de l\'aire, mitjans aeris carregant aigua a l\'Albufera i una previsió de 72 hores per a cada equip.',
+      como: [
+        ['Escena', 'CesiumJS sobre l\'ortofoto, amb la il·luminació del sol a cada hora, núvols, pluja, boira i el vent en fletxes. Les etiquetes són HTML projectat perquè es lligen nítides damunt del fum.'],
+        ['Models', 'La propagació és un model el·líptic que segueix el vent i es retalla amb la mar i l\'Albufera. El fum es dispersa amb un model gaussià que dona l\'índex de qualitat de l\'aire a cada estació.'],
+        ['Centre d\'operacions', 'La interfície és la d\'un centre integrat d\'operacions: capes, qualitat de l\'aire i vols en directe, i en mode previsió, la coordinació entre actors, l\'evacuació per sectors, les decisions del govern i els torns de les brigades.'],
+        ['En desenvolupament', 'Els focus, els mitjans, els sensors i la previsió són simulats i les geometries de la Devesa, aproximades. El pas següent és connectar dades reals: NASA FIRMS i EFFIS per als focus i AEMET per a la meteorologia.'],
+      ],
+    },
+    en: {
+      titulo: 'Fires in the Devesa',
+      lugar: 'Devesa del Saler, Albufera Natural Park',
+      texto: 'A 3D digital twin to monitor and coordinate a forest fire in the Devesa: hotspots and wind-driven spread, smoke and air quality, aircraft scooping water from the Albufera and a 72-hour forecast for every team.',
+      como: [
+        ['Scene', 'CesiumJS over the orthophoto, with sunlight for every hour, clouds, rain, fog and wind arrows. Labels are projected HTML so they stay sharp over the smoke.'],
+        ['Models', 'Fire spread is an elliptical model that follows the wind and is clipped by the sea and the Albufera. Smoke disperses with a Gaussian plume model that gives the air-quality index at each station.'],
+        ['Operations centre', 'The interface is an integrated operations centre: layers, air quality and flights live, and in forecast mode, coordination between actors, evacuation by sector, government decisions and crew shifts.'],
+        ['In development', 'Hotspots, resources, sensors and the forecast are simulated, and the Devesa geometries are approximate. Next step: real data from NASA FIRMS and EFFIS for hotspots and AEMET for weather.'],
+      ],
+    },
+    imagen: 'miniaturas/devesa.jpg',
+    como: [
+      ['Escena', 'CesiumJS sobre la ortofoto, con la luz del sol a cada hora, nubes, lluvia, niebla y el viento en flechas. Las etiquetas son HTML proyectado para que se lean nítidas sobre el humo.'],
+      ['Modelos', 'La propagación es un modelo elíptico que sigue al viento y se recorta con el mar y l\'Albufera. El humo se dispersa con un modelo gaussiano que da el índice de calidad del aire en cada estación.'],
+      ['Centro de operaciones', 'La interfaz es la de un centro integrado de operaciones: capas, calidad del aire y vuelos en directo, y en modo previsión, la coordinación entre actores, la evacuación por sectores, las decisiones del gobierno y los turnos de las brigadas.'],
+      ['En desarrollo', 'Los focos, los medios, los sensores y la previsión son simulados y las geometrías de la Devesa, aproximadas. El siguiente paso es conectar datos reales: NASA FIRMS y EFFIS para los focos y AEMET para la meteorología.'],
     ],
   },
 ];

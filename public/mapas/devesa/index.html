@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IOC Dehesa del Saler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-D7joj7MC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DFNSbLER.css">
+  </head>
+  <body>
+    <div id="cesium"></div>
+    <div class="fx-fog" id="fog"></div>
+    <canvas class="fx-canvas" id="fx"></canvas>
+    <div class="vignette"></div>
+
+    <!-- Barra superior: marca · KPIs del incidente · estado -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo"><b class="c">I</b><b class="m">O</b><b class="y">C</b></span>
+        <span class="brand-sub">Integrated<br />Operation Center</span>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="status">
+        <div class="modesw" id="modesw" role="group" aria-label="Modo">
+          <button data-m="live" class="on" title="Situación actual del incidente"><i></i>EN DIRECTO</button>
+          <button data-m="forecast" title="Planificación de las próximas 72 horas"><i></i>PREVISIÓN</button>
+        </div>
+        <div class="status-place">
+          <div class="place-name">Dehesa del Saler</div>
+          <div class="place-sub" id="clock">Valencia, España</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menú lateral de verticales -->
+    <nav class="rail" id="rail"></nav>
+
+    <!-- Panel acoplado: título, subpestañas, contenido e información -->
+    <section class="dock" id="dock">
+      <div class="dock-head">
+        <div class="dock-kicker" id="dockKicker"></div>
+        <div class="seg" id="subnav"></div>
+      </div>
+      <div class="dock-body" id="panel"></div>
+      <details class="dock-info">
+        <summary>Acerca de esta vista</summary>
+        <p id="description"></p>
+      </details>
+    </section>
+
+    <!-- Registro del incidente -->
+    <aside class="feed">
+      <div class="feed-head"><span id="feedTitle">Registro del incidente</span><span class="feed-count" id="feedCount"></span></div>
+      <div class="feed-list" id="alerts"></div>
+    </aside>
+
+    <!-- Línea temporal de previsión (72 h) -->
+    <div class="timeline" id="timeline"></div>
+
+    <!-- Lectura de coordenadas -->
+    <div class="coords" id="coords"></div>
+
+    <!-- Controles de cámara -->
+    <div class="camctl">
+      <div class="mode" id="mode" role="group" aria-label="Capa base">
+        <button data-mode="2d" class="on" title="Capa 2D: ortofoto">2D</button>
+        <button data-mode="3d" title="Capa 3D fotorrealista de Cesium">3D</button>
+      </div>
+      <button class="cam-main" id="back" title="Volver a vista completa">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+        Vista completa
+      </button>
+      <button id="home" title="Vista cenital"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z" /></svg></button>
+      <button id="zoomIn" title="Acercar">+</button>
+      <button id="zoomOut" title="Alejar">−</button>
+      <button id="north" title="Orientar al norte"><svg viewBox="0 0 24 24" width="16" height="16" id="northIcon"><path fill="#ff2fb3" d="M12 2l4 10h-8z" /><path fill="currentColor" opacity=".55" d="M12 22l-4-10h8z" /></svg></button>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="logo big"><b class="c">I</b><b class="m">O</b><b class="y">C</b></div>
+      <div class="loader-bar"><i></i></div>
+      <div>Cargando gemelo digital de la Dehesa del Saler…</div>
+    </div>
+  </body>
+</html>

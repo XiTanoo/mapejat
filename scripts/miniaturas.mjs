@@ -27,6 +27,8 @@ const TOMAS = {
   golf: { url: 'mapas/golf/index.html?vista=-5.5,30.5,36.2,45.8', espera: 14 },
   // el relieve y la ortofoto tardan en llegar; la vista inicial ya enseña los inicios de ruta
   sendas: { url: 'mapas/sendas/index.html', espera: 25 },
+  // la escena del incendio: ortofoto, humo y focos tardan en cargar
+  devesa: { url: 'mapas/devesa/index.html', espera: 25 },
 };
 
 // Oculta toda la interfaz y deja solo los lienzos del mapa
